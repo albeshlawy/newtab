@@ -763,7 +763,7 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
 <!-- settings -->
 <div class="modal-bg" id="setModal">
   <div class="modal wide glass">
-    <h3>Settings <span class="hint" style="font-size:11px;font-weight:500;margin-left:8px;opacity:.6">version 2026.11.14-r31</span></h3>
+    <h3>Settings <span class="hint" style="font-size:11px;font-weight:500;margin-left:8px;opacity:.6">version 2026.11.14-r32</span></h3>
     <div class="tabs" id="setTabs">
       <div class="tab active" data-tab="quick">Quick</div>
       <div class="tab" data-tab="general">Appearance</div>
@@ -1716,9 +1716,13 @@ const CALM={
   'Mountains ✦':[['mount-blue','Blue ridge'],['mount-dusk','Dusk peaks'],['mount-forest','Green ridge'],['mount-mono','Mist'],['hills-night','Night hills'],['hills-dawn','Dawn hills'],['hills-sage','Sage hills']],
   'Desert ✦':[['dune-gold','Golden dunes'],['dune-dusk','Dusk dunes'],['dune-night','Night dunes'],['hills-desert','Desert hills']],
   'Sea & sky ✦':[['ocean-calm','Calm sea'],['ocean-dawn','Dawn sea'],['ocean-night','Moonlit sea'],['aurora-green','Aurora green'],['aurora-teal','Aurora teal'],['aurora-violet','Aurora violet']],
+  'City lights ✦':[['city-navy','Navy'],['city-amber','Amber'],['city-violet','Violet'],['city-teal','Teal']],
+  'Marble & paper ✦':[['marble-white','White marble'],['marble-black','Black & gold'],['marble-green','Green marble'],['marble-sand','Sand marble'],['paper-cream','Cream paper'],['paper-grey','Grey paper'],['paper-charcoal','Charcoal paper']],
+  'Glass orbs ✦':[['orbs-royal','Royal'],['orbs-sunset','Sunset'],['orbs-emerald','Emerald'],['orbs-mint','Mint'],['orbs-coral','Coral']],
+  'Minimal ✦':[['min-moon-desert','Moon desert'],['min-dusk-desert','Dusk desert'],['min-island-dawn','Island dawn'],['min-island-night','Island night'],['min-pines-fog','Pines in fog'],['min-pines-night','Pines at night']],
   'Glass & light ✦':[['glass-navy','Glass navy'],['glass-graphite','Glass graphite'],['glass-teal','Glass teal'],['glass-pearl','Glass pearl'],['bokeh-navy','Bokeh navy'],['bokeh-rose','Bokeh rose'],['bokeh-gold','Bokeh gold']]
 };
-const CALM_TINT={'wave-midnight':'#0b1430','wave-graphite':'#1a1c20','wave-teal':'#06343b','wave-sage':'#3a5244','wave-lavender':'#3a2f63','wave-sand':'#8a6a4a','wave-rose':'#5a2a40','wave-ocean':'#0f3d5c','wave-ember':'#5a2410','blend-dusk':'#1d2440','blend-ocean':'#0a2f3b','blend-forest':'#17281f','blend-mist':'#c9d3dc','blend-peach':'#eed3c0','hills-night':'#0a1020','hills-dawn':'#4a4a7a','hills-sage':'#8fa38d','hills-desert':'#d0a070','glass-navy':'#111833','glass-graphite':'#1c1d20','glass-teal':'#082328','glass-pearl':'#ddd8d0','mount-blue':'#3a4f6e','mount-dusk':'#563a57','mount-forest':'#315340','mount-mono':'#b8bec7','dune-gold':'#d9a868','dune-dusk':'#7a4a48','dune-night':'#141b2e','ocean-calm':'#6f9ab9','ocean-dawn':'#4a4a6b','ocean-night':'#0b1426','aurora-green':'#06172b','aurora-teal':'#06242a','aurora-violet':'#140a2b','bokeh-navy':'#14204a','bokeh-rose':'#4a1d33','bokeh-gold':'#3a2a12'};
+const CALM_TINT={'city-navy':'#0c1430','city-amber':'#24160c','city-violet':'#1c1240','city-teal':'#072630','marble-white':'#ecebe8','marble-black':'#17181b','marble-green':'#123026','marble-sand':'#e3d4bd','paper-cream':'#efe6d6','paper-grey':'#d9dadc','paper-charcoal':'#2a2b2e','orbs-royal':'#121a4a','orbs-sunset':'#3e1840','orbs-emerald':'#082319','orbs-mint':'#dbece7','orbs-coral':'#fad9ca','min-moon-desert':'#0d1226','min-dusk-desert':'#8a5a52','min-island-dawn':'#6a6f92','min-island-night':'#0a1226','min-pines-fog':'#c9d0d6','min-pines-night':'#0d1626','wave-midnight':'#0b1430','wave-graphite':'#1a1c20','wave-teal':'#06343b','wave-sage':'#3a5244','wave-lavender':'#3a2f63','wave-sand':'#8a6a4a','wave-rose':'#5a2a40','wave-ocean':'#0f3d5c','wave-ember':'#5a2410','blend-dusk':'#1d2440','blend-ocean':'#0a2f3b','blend-forest':'#17281f','blend-mist':'#c9d3dc','blend-peach':'#eed3c0','hills-night':'#0a1020','hills-dawn':'#4a4a7a','hills-sage':'#8fa38d','hills-desert':'#d0a070','glass-navy':'#111833','glass-graphite':'#1c1d20','glass-teal':'#082328','glass-pearl':'#ddd8d0','mount-blue':'#3a4f6e','mount-dusk':'#563a57','mount-forest':'#315340','mount-mono':'#b8bec7','dune-gold':'#d9a868','dune-dusk':'#7a4a48','dune-night':'#141b2e','ocean-calm':'#6f9ab9','ocean-dawn':'#4a4a6b','ocean-night':'#0b1426','aurora-green':'#06172b','aurora-teal':'#06242a','aurora-violet':'#140a2b','bokeh-navy':'#14204a','bokeh-rose':'#4a1d33','bokeh-gold':'#3a2a12'};
 const PHOTO_CATS={'Photos · Mountains':['Mountains','Starry peaks','Valley','Yosemite','Snow peak','Alpine','Dolomites','Lake & peaks','Iceland','Mountain lake'],
   'Photos · Water':['Lake','Beach','Coast','Ocean wave','Waterfall','Calm lake','Sunset lake','Sea sunset','Tropical beach','Sea cliffs','Lighthouse'],
   'Photos · Forest & fields':['Misty hills','Forest','Pine forest','Green hills','Flowers','Autumn forest','Nature','Foggy forest','Lavender','Snowy forest','Cherry blossom','Golden field','Valley road'],
@@ -2129,7 +2133,7 @@ function fullRender(){
 }
 fullRender(); setInterval(tick,1000); renderFocus(); showLock(); $('medSound').value=state.medSound||'none'; $('medMin').value=String(state.medMin??5);
 /* ===== always run the newest version: check GitHub, reload once if a newer file is there ===== */
-const APP_VER='2026.11.14-r31';
+const APP_VER='2026.11.14-r32';
 if(location.protocol==='https:' && navigator.onLine){
   fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
     const m=t.match(/const APP_VER='([^']+)'/); if(!m || m[1]===APP_VER) return;
