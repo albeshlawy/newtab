@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New Tab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://t1.gstatic.com" crossorigin><link rel="dns-prefetch" href="https://icons.duckduckgo.com">
+<script>/* r31: load the chosen fonts before the page draws, so text does not jump in size */
+try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
+  if(f){ const r=document.documentElement.style; if(f.font) r.setProperty('--font',f.font); if(f.cfont) r.setProperty('--cfont',f.cfont);
+    (f.fams||[]).forEach(fam=>{ const l=document.createElement('link'); l.rel='stylesheet'; l.id='font-'+fam.replace(/\s/g,''); l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(fam)+':wght@400;500;600;700&display=block'; document.head.appendChild(l); }); } }catch(e){}
+</script>
 <style>
   :root{
     --glass: rgba(255,255,255,0.10);
@@ -756,7 +763,7 @@
 <!-- settings -->
 <div class="modal-bg" id="setModal">
   <div class="modal wide glass">
-    <h3>Settings <span class="hint" style="font-size:11px;font-weight:500;margin-left:8px;opacity:.6">version 2026.11.07-r30</span></h3>
+    <h3>Settings <span class="hint" style="font-size:11px;font-weight:500;margin-left:8px;opacity:.6">version 2026.11.14-r31</span></h3>
     <div class="tabs" id="setTabs">
       <div class="tab active" data-tab="quick">Quick</div>
       <div class="tab" data-tab="general">Appearance</div>
@@ -1162,9 +1169,9 @@ function loadIcon(t,wrap){
   const host=hostOf(t.url); if(!host){ letter(); return; }
   const pack=packIcon(t.url); if(pack){ const im=new Image(); im.src=pack; im.onerror=letter; wrap.append(im); return; }
   if(!t.favicon && iconCache[host]==='letter'){ letter(); return; }
-  if(!t.favicon && iconCache[host]){ const img=new Image(); img.src=iconCache[host]; img.onerror=()=>{ if(navigator.onLine){ delete iconCache[host]; saveIconCache(); } letter(); }; wrap.append(img); return; }
+  if(!t.favicon && iconCache[host]){ const img=new Image(); img.decoding='async'; img.fetchPriority='high'; img.src=iconCache[host]; img.onerror=()=>{ if(navigator.onLine){ delete iconCache[host]; saveIconCache(); } letter(); }; wrap.append(img); return; }
   const ck=t.favicon?host+'|'+t.favicon:host;
-  if(t.favicon && iconCache[ck]){ const im=new Image(); im.src=iconCache[ck]; im.onerror=()=>{ if(navigator.onLine){ delete iconCache[ck]; saveIconCache(); } letter(); }; wrap.append(im); return; }
+  if(t.favicon && iconCache[ck]){ const im=new Image(); im.decoding='async'; im.fetchPriority='high'; im.src=iconCache[ck]; im.onerror=()=>{ if(navigator.onLine){ delete iconCache[ck]; saveIconCache(); } letter(); }; wrap.append(im); return; }
   const img=new Image(); img.alt=''; img.style.visibility='hidden'; wrap.append(img);
   bestIcon(host,t.favicon,ck).then(b=>{
     if(b){ iconCache[ck]=b.u; saveIconCache(); img.src=b.u; img.style.visibility=''; }
@@ -1921,12 +1928,13 @@ async function importNova(d){
 }
 $('novaFile').onchange=e=>{ const f=e.target.files[0]; if(!f) return; f.text().then(txt=>{ try{ const d=JSON.parse(txt); if(!Array.isArray(d.dials)||!Array.isArray(d.groups)) throw 0; importNova(d); }catch(err){ alert('This does not look like a NovaDial backup file.'); } }); e.target.value=''; };
 $('qSync').onclick=()=>showTab('sync');
-function loadFont(name){ const fam=FONTS[name]; if(!fam) return; const id='font-'+fam.replace(/\s/g,''); if(document.getElementById(id)) return; const l=document.createElement('link'); l.id=id; l.rel='stylesheet'; l.href=`https://fonts.googleapis.com/css2?family=${encodeURIComponent(fam)}:wght@400;500;600;700&display=swap`; document.head.append(l); }
+function loadFont(name){ const fam=FONTS[name]; if(!fam) return; const id='font-'+fam.replace(/\s/g,''); if(document.getElementById(id)) return; const l=document.createElement('link'); l.id=id; l.rel='stylesheet'; l.href=`https://fonts.googleapis.com/css2?family=${encodeURIComponent(fam)}:wght@400;500;600;700&display=block`; document.head.append(l); }
 function applyLook(){
   const sys='-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif';
   [state.font,state.cfont].forEach(loadFont);
   const fam=n=>FONTS[n]?`"${FONTS[n]}",${sys}`:sys;
   const r=document.documentElement.style; r.setProperty('--font',fam(state.font)); r.setProperty('--cfont',fam(state.cfont));
+  try{ localStorage.setItem('glassNewTab.fontFam',JSON.stringify({font:fam(state.font),cfont:fam(state.cfont),fams:[...new Set([FONTS[state.font],FONTS[state.cfont]].filter(Boolean))]})); }catch(e){}
   r.setProperty('--clockS',(state.clockS||100)/100); r.setProperty('--wS',(state.wS||100)/100);
   const b=document.body.classList;
   [...b].filter(c=>/^(ist-|ish-|hide-)/.test(c)).forEach(c=>b.remove(c));
@@ -2121,7 +2129,7 @@ function fullRender(){
 }
 fullRender(); setInterval(tick,1000); renderFocus(); showLock(); $('medSound').value=state.medSound||'none'; $('medMin').value=String(state.medMin??5);
 /* ===== always run the newest version: check GitHub, reload once if a newer file is there ===== */
-const APP_VER='2026.11.07-r30';
+const APP_VER='2026.11.14-r31';
 if(location.protocol==='https:' && navigator.onLine){
   fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
     const m=t.match(/const APP_VER='([^']+)'/); if(!m || m[1]===APP_VER) return;
