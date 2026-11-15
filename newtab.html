@@ -763,7 +763,7 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
 <!-- settings -->
 <div class="modal-bg" id="setModal">
   <div class="modal wide glass">
-    <h3>Settings <span class="hint" style="font-size:11px;font-weight:500;margin-left:8px;opacity:.6">version 2026.11.14-r32</span></h3>
+    <h3>Settings <span class="hint" style="font-size:11px;font-weight:500;margin-left:8px;opacity:.6">version 2026.11.15-r33</span></h3>
     <div class="tabs" id="setTabs">
       <div class="tab active" data-tab="quick">Quick</div>
       <div class="tab" data-tab="general">Appearance</div>
@@ -1161,20 +1161,32 @@ function bestIcon(host,fav,ck){
       im.src=c.u; });
   });
 }
+/* r33: keep a small local copy of every logo, so pictures appear instantly without the network */
+const ICODATA_KEY='glassNewTab.iconData';
+let ICODATA={}; try{ ICODATA=JSON.parse(localStorage.getItem(ICODATA_KEY))||{}; }catch(e){ ICODATA={}; }
+const icoTried=new Set(); let icoSaveT=null;
+function icoSave(){ clearTimeout(icoSaveT); icoSaveT=setTimeout(()=>{ try{ localStorage.setItem(ICODATA_KEY,JSON.stringify(ICODATA)); }catch(e){ const k=Object.keys(ICODATA); k.slice(0,Math.ceil(k.length/3)).forEach(x=>delete ICODATA[x]); try{ localStorage.setItem(ICODATA_KEY,JSON.stringify(ICODATA)); }catch(e2){} } },800); }
+function icoCapture(url){
+  if(!url||url.startsWith('data:')||ICODATA[url]||icoTried.has(url)) return; icoTried.add(url);
+  const im=new Image(); im.crossOrigin='anonymous'; im.decoding='async';
+  im.onload=()=>{ try{ const S=160, w=im.naturalWidth||S, h=im.naturalHeight||S, k=Math.min(1,S/Math.max(w,h)); const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w*k)); c.height=Math.max(1,Math.round(h*k)); const x=c.getContext('2d'); x.imageSmoothingQuality='high'; x.drawImage(im,0,0,c.width,c.height); let d=c.toDataURL('image/webp',.9); if(!d.startsWith('data:image/webp')) d=c.toDataURL('image/png'); if(d.length<60000){ ICODATA[url]=d; icoSave(); } }catch(e){} };
+  im.src=url;
+}
+function setIco(img,url){ if(!url){ return; } const d=ICODATA[url]; img.src=d||url; if(!d) img.addEventListener('load',()=>icoCapture(url),{once:true}); }
 function loadIcon(t,wrap){
   const letter=()=>{ wrap.innerHTML=''; const s=document.createElement('span'); s.className='letter'; s.textContent=(t.name||'?').trim()[0]?.toUpperCase()||'?'; wrap.append(s); };
   if(t.iconType==='emoji' && t.iconText){ const s=document.createElement('span'); s.className='emoji'; s.textContent=t.iconText; wrap.append(s); return; }
   if(t.iconType==='text' && t.iconText){ const s=document.createElement('span'); s.className='letter'+(t.iconText.length>1?' small':''); s.textContent=t.iconText.slice(0,3); wrap.append(s); return; }
-  if((t.iconType==='url'||t.iconType==='upload') && t.icon){ const img=new Image(); img.alt=''; img.src=t.icon; img.onerror=()=>{ img.remove(); loadIcon({...t,iconType:'auto',icon:''},wrap); }; wrap.append(img); return; }
+  if((t.iconType==='url'||t.iconType==='upload') && t.icon){ const img=new Image(); img.alt=''; img.onerror=()=>{ img.remove(); loadIcon({...t,iconType:'auto',icon:''},wrap); }; setIco(img,t.icon); wrap.append(img); return; }
   const host=hostOf(t.url); if(!host){ letter(); return; }
-  const pack=packIcon(t.url); if(pack){ const im=new Image(); im.src=pack; im.onerror=letter; wrap.append(im); return; }
+  const pack=packIcon(t.url); if(pack){ const im=new Image(); im.onerror=letter; setIco(im,pack); wrap.append(im); return; }
   if(!t.favicon && iconCache[host]==='letter'){ letter(); return; }
-  if(!t.favicon && iconCache[host]){ const img=new Image(); img.decoding='async'; img.fetchPriority='high'; img.src=iconCache[host]; img.onerror=()=>{ if(navigator.onLine){ delete iconCache[host]; saveIconCache(); } letter(); }; wrap.append(img); return; }
+  if(!t.favicon && iconCache[host]){ const img=new Image(); img.decoding='async'; img.fetchPriority='high'; setIco(img,iconCache[host]); img.onerror=()=>{ if(navigator.onLine){ delete iconCache[host]; saveIconCache(); } letter(); }; wrap.append(img); return; }
   const ck=t.favicon?host+'|'+t.favicon:host;
-  if(t.favicon && iconCache[ck]){ const im=new Image(); im.decoding='async'; im.fetchPriority='high'; im.src=iconCache[ck]; im.onerror=()=>{ if(navigator.onLine){ delete iconCache[ck]; saveIconCache(); } letter(); }; wrap.append(im); return; }
+  if(t.favicon && iconCache[ck]){ const im=new Image(); im.decoding='async'; im.fetchPriority='high'; setIco(im,iconCache[ck]); im.onerror=()=>{ if(navigator.onLine){ delete iconCache[ck]; saveIconCache(); } letter(); }; wrap.append(im); return; }
   const img=new Image(); img.alt=''; img.style.visibility='hidden'; wrap.append(img);
   bestIcon(host,t.favicon,ck).then(b=>{
-    if(b){ iconCache[ck]=b.u; saveIconCache(); img.src=b.u; img.style.visibility=''; }
+    if(b){ iconCache[ck]=b.u; saveIconCache(); setIco(img,b.u); img.style.visibility=''; }
     else { if(navigator.onLine){ iconCache[ck]='letter'; saveIconCache(); } if(img.isConnected) letter(); }
   });
 }
@@ -1977,7 +1989,7 @@ $('iShadow').onchange=e=>setImg('shadow',e.target.checked);
 $('iCB').oninput=e=>{ state.cardB=+e.target.value; $('iCBv').textContent=state.cardB+'%'; applyLook(); clearTimeout(wheelSave); wheelSave=setTimeout(()=>save(),300); };
 $('iTilt').onchange=e=>{ state.tilt=e.target.checked; applyLook(); save(); };
 $('iThumbW').oninput=e=>{ $('iThumbWv').textContent=e.target.value+'px'; state.img.thumbW=+e.target.value; applyLook(); clearTimeout(wheelSave); wheelSave=setTimeout(()=>save(),300); };
-$('iRefresh').onclick=()=>{ iconCache={}; saveIconCache(); renderPanel(); renderIconPrev(); toast('Looking for sharper logos…'); };
+$('iRefresh').onclick=()=>{ iconCache={}; saveIconCache(); ICODATA={}; try{ localStorage.removeItem(ICODATA_KEY); }catch(e){} renderPanel(); renderIconPrev(); toast('Looking for sharper logos…'); };
 $('iClear').onclick=()=>{ if(!confirm('Remove the size, frame, fill and background you set on single cards, so all cards follow these settings? (Pictures you picked or uploaded are kept.)')) return; let n=0; state.groups.forEach(g=>g.tiles.forEach(t=>{ ['imgFit','imgBg','imgFrame','imgSize'].forEach(k=>{ if(t[k]){ delete t[k]; n++; } }); })); save(); renderPanel(); renderIconPrev(); toast(n?'All cards now follow the Icons settings':'Nothing to reset'); };
 $('sTextS').oninput=e=>{ state.textS=+e.target.value; $('sTextSv').textContent=state.textS+'%'; applyLook(); }; $('sTextS').onchange=()=>save();
 $('sTextW').onchange=e=>{ state.textW=e.target.value; applyLook(); save(); };
@@ -2133,7 +2145,7 @@ function fullRender(){
 }
 fullRender(); setInterval(tick,1000); renderFocus(); showLock(); $('medSound').value=state.medSound||'none'; $('medMin').value=String(state.medMin??5);
 /* ===== always run the newest version: check GitHub, reload once if a newer file is there ===== */
-const APP_VER='2026.11.14-r32';
+const APP_VER='2026.11.15-r33';
 if(location.protocol==='https:' && navigator.onLine){
   fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
     const m=t.match(/const APP_VER='([^']+)'/); if(!m || m[1]===APP_VER) return;
