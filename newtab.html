@@ -589,6 +589,36 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
   .scrim.clear{background:transparent}
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);padding:12px 20px;border-radius:14px;z-index:30;opacity:0;transition:.3s;pointer-events:none;font-size:14px;font-weight:600;background:rgba(20,20,40,.75)}
   .toast.show{opacity:1;transform:translateX(-50%)}
+
+  /* ===== Site look: matches albeshlawy.github.io (deep navy, cyan accent, glass with a moving light edge) ===== */
+  :root{--site-cyan:#6fd3e3;--site-cyan2:#17c3d6;--site-deep:#0a1220;--site-deep2:#13283e;--site-serif:"Roboto Slab",Georgia,"Times New Roman",serif;
+        --glass:rgba(255,255,255,.08);--glass-strong:rgba(255,255,255,.16);--border:rgba(111,211,227,.28)}
+  html{background:var(--site-deep)}
+  @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+  @keyframes ntOrbit{to{--a:360deg}}
+  .search,.drawer.glass,.tile.lsp{position:relative}
+  .drawer.glass{position:fixed}
+  .search::before,.drawer.glass::before,.tile.lsp::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;
+    background:conic-gradient(from var(--a),rgba(111,211,227,0) 0 52%,rgba(23,195,214,.9) 70%,#d9fbff 76%,rgba(23,195,214,.9) 82%,rgba(111,211,227,0) 96%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ntOrbit 7s linear infinite}
+  .tile.lsp::before{animation-duration:9s}
+  .tile.lsp:nth-child(2n)::before{animation-delay:-2.5s}.tile.lsp:nth-child(3n)::before{animation-delay:-5s}
+  .search{border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border-color:rgba(111,211,227,.25);box-shadow:0 0 22px rgba(23,195,214,.14),0 8px 28px rgba(0,0,0,.3)}
+  .drawer.glass{background:linear-gradient(170deg,rgba(19,40,62,.62),rgba(10,18,32,.72));border-color:rgba(111,211,227,.22)}
+  .drawer h3{font-family:var(--site-serif);font-weight:600;letter-spacing:.2px}
+  .gitem{border-radius:10px}
+  .gitem:hover{background:rgba(111,211,227,.10)}
+  body.layout-lsp #groupsDrawer .gitem.active{background:linear-gradient(135deg,rgba(111,211,227,.26),rgba(23,195,214,.10));border-color:rgba(111,211,227,.45)}
+  .gitem.active{background:linear-gradient(135deg,rgba(111,211,227,.24),rgba(23,195,214,.10));border-color:rgba(111,211,227,.45);box-shadow:0 0 14px rgba(23,195,214,.16)}
+  .tile.lsp{border-radius:12px;background:var(--site-deep2);box-shadow:0 10px 24px -12px rgba(0,0,0,.7),0 0 16px rgba(23,195,214,.10)}
+  .tile.lsp:hover{box-shadow:0 18px 32px -14px rgba(0,0,0,.8),0 0 24px rgba(23,195,214,.28)}
+  .tile.lsp .thumb-head{background:linear-gradient(180deg,rgba(19,40,62,.96),rgba(10,18,32,.96));color:#eaf7fa;border-bottom:1px solid rgba(111,211,227,.18);font-weight:600}
+  .tile.lsp .thumb-head .fav .letter,.tile.lsp .thumb-head .fav .emoji{color:var(--site-cyan)}
+  .panel-title{font-family:var(--site-serif);text-transform:none;letter-spacing:.2px;font-size:20px;color:#fff}
+  .lsp-arrow{color:var(--site-cyan)}
+  .icon-btn:hover{background:rgba(111,211,227,.16)}
+  .btn.primary,.btn.solid{background:var(--site-cyan);color:#0a1220;border-color:var(--site-cyan)}
+  @media(prefers-reduced-motion:reduce){.search::before,.drawer.glass::before,.tile.lsp::before{animation:none}}
 </style>
 </head>
 <body>
