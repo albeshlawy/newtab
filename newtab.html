@@ -312,20 +312,6 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
   .tile.img-drop{outline:3px dashed #fde047;outline-offset:3px}
   .gone{display:none!important}
   /* YouTube frame (r29) */
-  .ytbox{position:fixed;z-index:40;left:40px;bottom:40px;width:480px;height:330px;min-width:280px;min-height:210px;display:none;flex-direction:column;border-radius:18px;overflow:hidden;resize:both;background:rgba(12,14,24,.82);border:1.5px solid rgba(255,255,255,.35);box-shadow:0 24px 60px -18px rgba(0,0,0,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-  .ytbox.show{display:flex}
-  .ytbar{display:flex;align-items:center;gap:6px;padding:7px 8px 7px 12px;cursor:move;user-select:none;background:rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.12)}
-  .ytbar b{font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ytbar input{flex:2;min-width:80px;padding:5px 9px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:12.5px;outline:none}
-  .ytbar span.yb{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;cursor:pointer;font-size:14px;opacity:.85}
-  .ytbar span.yb:hover{background:rgba(255,255,255,.16);opacity:1}
-  .ytbox iframe{flex:1;width:100%;border:0;background:#000}
-  .ytbox .ytempty{flex:1;display:grid;place-items:center;text-align:center;padding:16px;font-size:13px;color:var(--muted);line-height:1.7}
-  .ytchips{display:flex;gap:5px;flex-wrap:wrap;padding:6px 8px;border-top:1px solid rgba(255,255,255,.1)}
-  .ytchips span{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);cursor:pointer;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .ytchips span:hover{background:rgba(255,255,255,.22)}
-  .ytbox.mini{height:44px!important;min-height:0;resize:none}
-  .ytbox.mini iframe,.ytbox.mini .ytempty,.ytbox.mini .ytchips,.ytbox.mini input{display:none}
   /* card frame strength (r28) */
   :root{--cb:.45}
   body.ist-card:not(.ist-card-clean) .tile{border:1.5px solid rgba(255,255,255,var(--cb))!important;box-shadow:0 10px 24px -12px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,calc(var(--cb) * .7))!important}
@@ -480,10 +466,6 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
   .med .ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
   .med select,.med button{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font-size:14px;font-family:inherit;cursor:pointer}
   .med .left{font-size:15px;opacity:.8;font-variant-numeric:tabular-nums}
-  .lock{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(5,6,15,.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-  .lock.open{display:flex}
-  .lock input{font-size:26px;letter-spacing:10px;text-align:center;width:220px;padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;outline:none}
-  .lock .err{color:#fca5a5;font-size:14px;min-height:18px}
   .aclock{display:none}
   body.clock-analog .clock .dig{display:none}
   body.clock-analog .clock .aclock{display:block;width:calc(170px * var(--clockS));height:calc(170px * var(--clockS));margin:0 auto}
@@ -633,12 +615,6 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
 <div id="bg"></div><video id="bgVideo" autoplay muted loop playsinline></video><canvas id="particles"></canvas><div id="dim"></div><div class="credit" id="credit"></div>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <div class="edge" id="edge"></div>
-<div class="ytbox" id="ytBox">
-  <div class="ytbar" id="ytBar"><b id="ytTitle">▶︎ YouTube</b><input id="ytUrl" placeholder="Paste a YouTube link…"><span class="yb" id="ytMin" title="Minimise">–</span><span class="yb" id="ytClose" title="Close">✕</span></div>
-  <div class="ytempty" id="ytEmpty">Paste a YouTube video, playlist or live link above and press Enter.<br>Drag the top bar to move · drag the corner to resize.</div>
-  <iframe id="ytFrame" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:none"></iframe>
-  <div class="ytchips" id="ytChips"></div>
-</div>
 <div class="mini-wx glass" id="miniWx"></div>
 <div class="lsp-arrow" id="lspArrow" title="Show / hide groups">❯</div>
 <div class="dock glass gone" id="dock">
@@ -659,7 +635,7 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
 
 <!-- groups drawer -->
 <aside class="drawer left glass" id="groupsDrawer">
-  <h3><span id="drawerTitle">☰ Groups</span><span class="gtab-gear" id="drawerAdd" title="New group">＋</span><span class="gtab-gear" id="drawerYT" title="YouTube frame (Y)">▶︎</span><span class="gtab-gear" id="drawerSide" title="Move this panel to the other side">⇆</span><span class="gtab-gear" id="drawerEdit" title="Edit shortcuts (E)">✎</span><span class="gtab-gear gone" id="drawerNotes" title="To-do &amp; notes">☑︎</span><span class="gtab-gear gone" id="drawerMed" title="Meditation mode">🧘</span><span class="gtab-gear" id="drawerGear" title="Settings">⚙︎</span> <span class="badge" id="gBadge"></span><span class="x" data-closedrawer>✕</span></h3>
+  <h3><span id="drawerTitle">☰ Groups</span><span class="gtab-gear" id="drawerAdd" title="New group">＋</span><span class="gtab-gear" id="drawerSide" title="Move this panel to the other side">⇆</span><span class="gtab-gear" id="drawerEdit" title="Edit shortcuts (E)">✎</span><span class="gtab-gear gone" id="drawerNotes" title="To-do &amp; notes">☑︎</span><span class="gtab-gear gone" id="drawerMed" title="Meditation mode">🧘</span><span class="gtab-gear" id="drawerGear" title="Settings">⚙︎</span> <span class="badge" id="gBadge"></span><span class="x" data-closedrawer>✕</span></h3>
   <div class="glist" id="glist"></div>
   <div class="gfoot">
     <button class="btn full" id="newGroupBtn" style="justify-content:center">+ New group</button>
@@ -721,7 +697,6 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
     <button id="medClose">Done</button>
   </div>
 </div>
-<div class="lock" id="lock"><div style="font-size:34px">🔒</div><div>Enter passcode</div><input id="lockIn" type="password" inputmode="numeric" autocomplete="off"><div class="err" id="lockErr"></div></div>
 
 <!-- tile modal -->
 <div class="modal-bg" id="tileModal">
@@ -931,9 +906,6 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
     <div hidden><button id="novaBtn"></button><input type="file" id="novaFile" accept=".json" hidden><button id="openBm"></button></div>
 
     <div class="tabpane" data-pane="sync">
-      <h4 style="margin-top:6px">🔒 Passcode — <span id="pinState"></span></h4>
-      <p class="hint">Asks for a 4–8 digit code whenever the page opens, so people using your computer can't see your shortcuts. It is a privacy screen, not encryption.</p>
-      <div class="row"><input id="pinNew" type="password" inputmode="numeric" placeholder="New passcode" style="flex:1;min-width:140px"><button class="btn" id="pinSet">Set</button><button class="btn" id="pinOff">Remove</button></div>
       <h4 style="margin-top:6px">☁︎ Cloud sync (private GitHub Gist)</h4>
       <p class="hint">Keeps your groups and shortcuts identical in Firefox, Brave and on any computer. Create a token at <b>github.com → Settings → Developer settings → Personal access tokens → Fine-grained</b> with <b>Gists: Read and write</b> permission only, then paste it below. The token is stored only in this browser and is never uploaded.</p>
       <label>GitHub token</label><input id="ghToken" type="password" placeholder="github_pat_…">
@@ -1040,7 +1012,7 @@ Object.assign(GRADIENTS,{
   cosmic:{name:'Cosmic',css:'linear-gradient(135deg,#ff00cc 0%,#333399 100%)'},
   gold:{name:'Gold',css:'linear-gradient(135deg,#1c1c1c 0%,#5c4413 50%,#e6b35a 100%)'},
 });
-const AUTO_BG={bing:{name:'Bing image of the day',u:()=>`https://bing.biturl.top/?resolution=1920&format=image&index=0&mkt=en-US&d=${new Date().toISOString().slice(0,10)}`},nasa:{name:'NASA picture of the day',u:()=>null},particles:{name:'Live particles',u:()=>null},solid:{name:'Solid dark',u:()=>null},daily:{name:'Photo of the day',u:()=>`https://picsum.photos/seed/${new Date().toISOString().slice(0,10)}/2400/1500`},random:{name:'New photo every tab',u:()=>`https://picsum.photos/seed/${Math.random().toString(36).slice(2)}/2400/1500`}};
+const AUTO_BG={bing:{name:'Bing image of the day',u:()=>`https://bing.biturl.top/?resolution=1920&format=image&index=0&mkt=en-US&d=${new Date().toISOString().slice(0,10)}`},particles:{name:'Live particles',u:()=>null},solid:{name:'Solid dark',u:()=>null},daily:{name:'Photo of the day',u:()=>`https://picsum.photos/seed/${new Date().toISOString().slice(0,10)}/2400/1500`},random:{name:'New photo every tab',u:()=>`https://picsum.photos/seed/${Math.random().toString(36).slice(2)}/2400/1500`}};
 const FONTS={'System':'','Pixel 8-bit':'Press Start 2P','Retro terminal':'VT323','Monospace (NovaDial)':'JetBrains Mono','Space Mono':'Space Mono','Inter':'Inter','Poppins':'Poppins','Montserrat':'Montserrat','Nunito':'Nunito','Quicksand':'Quicksand','Raleway':'Raleway','Outfit':'Outfit','Space Grotesk':'Space Grotesk','Playfair Display':'Playfair Display','Orbitron':'Orbitron','Rajdhani':'Rajdhani','Cairo (Arabic)':'Cairo','Tajawal (Arabic)':'Tajawal','Almarai (Arabic)':'Almarai','IBM Plex Sans Arabic':'IBM Plex Sans Arabic','Readex Pro':'Readex Pro','Roboto':'Roboto','Open Sans':'Open Sans','Lato':'Lato','Ubuntu':'Ubuntu','DM Sans':'DM Sans','Manrope':'Manrope','Lexend':'Lexend','Sora':'Sora','Plus Jakarta Sans':'Plus Jakarta Sans','Urbanist':'Urbanist','Figtree':'Figtree','Rubik':'Rubik','Work Sans':'Work Sans','Josefin Sans':'Josefin Sans','Comfortaa':'Comfortaa','Fredoka':'Fredoka','Baloo 2':'Baloo 2','Varela Round':'Varela Round','Exo 2':'Exo 2','Audiowide':'Audiowide','Righteous':'Righteous','Bebas Neue':'Bebas Neue','Oswald':'Oswald','Lora':'Lora','Merriweather':'Merriweather','Cormorant Garamond':'Cormorant Garamond','Dancing Script':'Dancing Script','Pacifico':'Pacifico','Caveat':'Caveat','Satisfy':'Satisfy','Noto Kufi Arabic':'Noto Kufi Arabic','Noto Naskh Arabic':'Noto Naskh Arabic','Amiri (Arabic)':'Amiri','Changa (Arabic)':'Changa','El Messiri (Arabic)':'El Messiri','Lalezar (Arabic)':'Lalezar','Reem Kufi (Arabic)':'Reem Kufi','Markazi Text (Arabic)':'Markazi Text','Harmattan (Arabic)':'Harmattan','Aref Ruqaa (Arabic)':'Aref Ruqaa','Lateef (Arabic)':'Lateef','Mada (Arabic)':'Mada','Baloo Bhaijaan 2 (Arabic)':'Baloo Bhaijaan 2'};
 const EMOJIS='🩺 🦴 🖐️ 🏥 📚 📖 🔬 🧪 💊 🩻 🧠 ❤️ 🫀 📰 🎓 🏛️ 💼 📧 📅 📝 📂 🗂️ 🔗 🌐 🔎 🤖 ✨ 💬 🎥 ▶️ 🎵 🛒 🏦 💳 ✈️ 🚗 🏠 🕌 📿 ☕ 🍽️ ⚽ 📷 🧾 ⚙️ 🔒 ⭐ 🚀'.split(' ');
 const ENGINES={google:['Google','https://www.google.com/search?q='],pubmed:['PubMed','https://pubmed.ncbi.nlm.nih.gov/?term='],scholar:['Scholar','https://scholar.google.com/scholar?q='],duckduckgo:['DuckDuckGo','https://duckduckgo.com/?q='],bing:['Bing','https://www.bing.com/search?q='],youtube:['YouTube','https://www.youtube.com/results?search_query='],claude:['Claude','https://claude.ai/new?q='],chatgpt:['ChatGPT','https://chatgpt.com/?q=']};
@@ -1730,9 +1702,8 @@ function applyBg(){
   else if(state.bg.startsWith('auto:')){ const k=state.bg.slice(5), a=AUTO_BG[k]||AUTO_BG.daily;
     if(k==='solid') bg.style.background=state.glass==='oled'?'#000':'#0b0b10';
     else if(k==='particles'){ bg.style.background='radial-gradient(1000px 700px at 50% 30%,#1e1b4b 0%,#05060f 70%)'; }
-    else if(k==='nasa'){ bg.style.background='#000'; loadNasa(); }
     else bg.style.background=`#111 url("${a.u()}") center/cover no-repeat`; }
-  else if(state.bg.startsWith('calm:')){ const k=state.bg.slice(5); bg.style.background=`${CALM_TINT[k]||'#111'} url("${calmUrl(k)}") center/cover no-repeat`; }
+  else if(state.bg.startsWith('calm:')){ let k=state.bg.slice(5); if(!Object.values(CALM).some(l=>l.some(x=>x[0]===k))){ k='wave-midnight'; state.bg='calm:'+k; } bg.style.background=`${CALM_TINT[k]||'#111'} url("${calmUrl(k)}") center/cover no-repeat`; }
   else if(state.bg.startsWith('photo:')) bg.style.background=`#111 url("${photoUrl(state.bg.slice(6),2400)}") center/cover no-repeat`;
   else if(state.bg.startsWith('url:') && /\.(mp4|webm|mov)(\?|#|$)/i.test(state.bg)) bg.style.background='#000';
   else if(state.bg.startsWith('url:')) bg.style.background=`#111 url("${state.bg.slice(4)}") center/cover no-repeat`;
@@ -1740,13 +1711,8 @@ function applyBg(){
   { const v=$('bgVideo'), isV=state.bg.startsWith('url:') && /\.(mp4|webm|mov)(\?|#|$)/i.test(state.bg); if(isV){ blobs=false; if(v.src!==state.bg.slice(4)) v.src=state.bg.slice(4); v.style.display='block'; v.play().catch(()=>{}); } else { v.style.display='none'; v.removeAttribute('src'); } }
   document.body.classList.toggle('no-blobs',!blobs); $('dim').style.opacity=(state.dim||0)/100;
   $('particles').style.display=state.bg==='auto:particles'?'block':'none'; if(state.bg==='auto:particles') startParticles(); 
-  if(state.bg!=='auto:nasa') $('credit').textContent='';
+  $('credit').textContent='';
   bg.style.filter=state.blur?`blur(${state.blur}px)`:''; bg.style.inset=state.blur?`-${state.blur*2}px`:'0';
-}
-async function loadNasa(){
-  try{ const d=await cachedFetch('nt.apod.'+new Date().toISOString().slice(0,10),'https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY',12*3600e3);
-    const u=d.media_type==='image'?(d.hdurl||d.url):(d.thumbnail_url||''); if(u && state.bg==='auto:nasa'){ $('bg').style.background=`#000 url("${u}") center/cover no-repeat`; $('credit').innerHTML=`🔭 NASA APOD · ${esc(d.title||'')}`; } }
-  catch(e){ $('credit').textContent='NASA picture unavailable'; }
 }
 let partRun=false;
 function startParticles(){ if(partRun) return; partRun=true; const c=$('particles'), x=c.getContext('2d'); let W,H,P=[];
@@ -1761,18 +1727,14 @@ function startParticles(){ if(partRun) return; partRun=true; const c=$('particle
 function setBg(v){ state.bg=v; save(); applyBg(); markSel(); if($('bgDiag')) $('bgDiag').textContent=bgDiag(); }
 function markSel(){ document.querySelectorAll('.thumb').forEach(t=>t.classList.toggle('sel',t.dataset.v===state.bg)); }
 const CALM={
+  'Site look ✦':[['site-deep','Deep navy'],['site-glow','Twin glow'],['site-teal','Deep teal'],['site-ribbon','Light ribbon'],['site-horizon','Horizon'],['site-mist','Mist']],
   'Silk waves ✦':[['wave-midnight','Midnight'],['wave-graphite','Graphite'],['wave-teal','Teal'],['wave-ocean','Ocean'],['wave-sage','Sage'],['wave-lavender','Lavender'],['wave-rose','Rose'],['wave-sand','Sand'],['wave-ember','Ember']],
   'Soft blends ✦':[['blend-dusk','Dusk'],['blend-ocean','Ocean'],['blend-forest','Forest'],['blend-mist','Mist'],['blend-peach','Peach']],
-  'Mountains ✦':[['mount-blue','Blue ridge'],['mount-dusk','Dusk peaks'],['mount-forest','Green ridge'],['mount-mono','Mist'],['hills-night','Night hills'],['hills-dawn','Dawn hills'],['hills-sage','Sage hills']],
-  'Desert ✦':[['dune-gold','Golden dunes'],['dune-dusk','Dusk dunes'],['dune-night','Night dunes'],['hills-desert','Desert hills']],
+  'Desert ✦':[['dune-gold','Golden dunes'],['dune-dusk','Dusk dunes'],['dune-night','Night dunes']],
   'Sea & sky ✦':[['ocean-calm','Calm sea'],['ocean-dawn','Dawn sea'],['ocean-night','Moonlit sea'],['aurora-green','Aurora green'],['aurora-teal','Aurora teal'],['aurora-violet','Aurora violet']],
-  'City lights ✦':[['city-navy','Navy'],['city-amber','Amber'],['city-violet','Violet'],['city-teal','Teal']],
-  'Marble & paper ✦':[['marble-white','White marble'],['marble-black','Black & gold'],['marble-green','Green marble'],['marble-sand','Sand marble'],['paper-cream','Cream paper'],['paper-grey','Grey paper'],['paper-charcoal','Charcoal paper']],
-  'Glass orbs ✦':[['orbs-royal','Royal'],['orbs-sunset','Sunset'],['orbs-emerald','Emerald'],['orbs-mint','Mint'],['orbs-coral','Coral']],
   'Minimal ✦':[['min-moon-desert','Moon desert'],['min-dusk-desert','Dusk desert'],['min-island-dawn','Island dawn'],['min-island-night','Island night'],['min-pines-fog','Pines in fog'],['min-pines-night','Pines at night']],
-  'Glass & light ✦':[['glass-navy','Glass navy'],['glass-graphite','Glass graphite'],['glass-teal','Glass teal'],['glass-pearl','Glass pearl'],['bokeh-navy','Bokeh navy'],['bokeh-rose','Bokeh rose'],['bokeh-gold','Bokeh gold']]
 };
-const CALM_TINT={'city-navy':'#0c1430','city-amber':'#24160c','city-violet':'#1c1240','city-teal':'#072630','marble-white':'#ecebe8','marble-black':'#17181b','marble-green':'#123026','marble-sand':'#e3d4bd','paper-cream':'#efe6d6','paper-grey':'#d9dadc','paper-charcoal':'#2a2b2e','orbs-royal':'#121a4a','orbs-sunset':'#3e1840','orbs-emerald':'#082319','orbs-mint':'#dbece7','orbs-coral':'#fad9ca','min-moon-desert':'#0d1226','min-dusk-desert':'#8a5a52','min-island-dawn':'#6a6f92','min-island-night':'#0a1226','min-pines-fog':'#c9d0d6','min-pines-night':'#0d1626','wave-midnight':'#0b1430','wave-graphite':'#1a1c20','wave-teal':'#06343b','wave-sage':'#3a5244','wave-lavender':'#3a2f63','wave-sand':'#8a6a4a','wave-rose':'#5a2a40','wave-ocean':'#0f3d5c','wave-ember':'#5a2410','blend-dusk':'#1d2440','blend-ocean':'#0a2f3b','blend-forest':'#17281f','blend-mist':'#c9d3dc','blend-peach':'#eed3c0','hills-night':'#0a1020','hills-dawn':'#4a4a7a','hills-sage':'#8fa38d','hills-desert':'#d0a070','glass-navy':'#111833','glass-graphite':'#1c1d20','glass-teal':'#082328','glass-pearl':'#ddd8d0','mount-blue':'#3a4f6e','mount-dusk':'#563a57','mount-forest':'#315340','mount-mono':'#b8bec7','dune-gold':'#d9a868','dune-dusk':'#7a4a48','dune-night':'#141b2e','ocean-calm':'#6f9ab9','ocean-dawn':'#4a4a6b','ocean-night':'#0b1426','aurora-green':'#06172b','aurora-teal':'#06242a','aurora-violet':'#140a2b','bokeh-navy':'#14204a','bokeh-rose':'#4a1d33','bokeh-gold':'#3a2a12'};
+const CALM_TINT={'site-deep':'#0f2236','site-glow':'#0d1d33','site-teal':'#07262c','site-ribbon':'#0b1730','site-horizon':'#08121f','site-mist':'#121f31','min-moon-desert':'#0d1226','min-dusk-desert':'#8a5a52','min-island-dawn':'#6a6f92','min-island-night':'#0a1226','min-pines-fog':'#c9d0d6','min-pines-night':'#0d1626','wave-midnight':'#0b1430','wave-graphite':'#1a1c20','wave-teal':'#06343b','wave-sage':'#3a5244','wave-lavender':'#3a2f63','wave-sand':'#8a6a4a','wave-rose':'#5a2a40','wave-ocean':'#0f3d5c','wave-ember':'#5a2410','blend-dusk':'#1d2440','blend-ocean':'#0a2f3b','blend-forest':'#17281f','blend-mist':'#c9d3dc','blend-peach':'#eed3c0','dune-gold':'#d9a868','dune-dusk':'#7a4a48','dune-night':'#141b2e','ocean-calm':'#6f9ab9','ocean-dawn':'#4a4a6b','ocean-night':'#0b1426','aurora-green':'#06172b','aurora-teal':'#06242a','aurora-violet':'#140a2b',};
 const PHOTO_CATS={'Photos · Mountains':['Mountains','Starry peaks','Valley','Yosemite','Snow peak','Alpine','Dolomites','Lake & peaks','Iceland','Mountain lake'],
   'Photos · Water':['Lake','Beach','Coast','Ocean wave','Waterfall','Calm lake','Sunset lake','Sea sunset','Tropical beach','Sea cliffs','Lighthouse'],
   'Photos · Forest & fields':['Misty hills','Forest','Pine forest','Green hills','Flowers','Autumn forest','Nature','Foggy forest','Lavender','Snowy forest','Cherry blossom','Golden field','Valley road'],
@@ -1968,7 +1930,6 @@ async function importNova(d){
     if(typeof st.wallpaperDim==='number') state.dim=Math.min(30,Math.round(st.wallpaperDim/3/5)*5);
     if(st.wallpaperType && NOVA_WALL[st.wallpaperType]) state.bg=NOVA_WALL[st.wallpaperType];
     else if(st.wallpaperType && /bing/.test(st.wallpaperType)) state.bg='auto:bing';
-    else if(st.wallpaperType && /nasa|apod/.test(st.wallpaperType)) state.bg='auto:nasa';
     else if(st.wallpaperType && /particle|canvas|live/.test(st.wallpaperType)) state.bg='auto:particles';
     else if(st.wallpaperType && /solid|dark/.test(st.wallpaperType)) state.bg='auto:solid';
     else if(st.wallpaperType && /photo|online|random/.test(st.wallpaperType)) state.bg='auto:daily';
@@ -2055,7 +2016,7 @@ function fillSettings(){
   const fo=Object.keys(FONTS).map(n=>`<option>${n}</option>`).join(''); $('sFont').innerHTML=fo; $('sCFont').innerHTML=fo; $('sFont').value=state.font; $('sCFont').value=state.cfont;
   $('sClockS').value=state.clockS; $('sClockSv').textContent=state.clockS+'%'; $('sWS').value=state.wS; $('sWSv').textContent=state.wS+'%';
   $('sShowClock').checked=state.show.clock; $('sShowDate').checked=state.show.date; $('sShowGreet').checked=state.show.greet;
-  $('sIStyle').value=state.iconStyle; $('sIShape').value=state.iconShape; $('sClockStyle').value=state.clockStyle||'digital'; $('wFocus').checked=state.widgets.focus!==false; fillPin(); $('sLayout').value=state.layout; $('sTapAnim').value=state.tapAnim||'pop'; $('sIStyleQ').value=state.iconStyle;
+  $('sIStyle').value=state.iconStyle; $('sIShape').value=state.iconShape; $('sClockStyle').value=state.clockStyle||'digital'; $('wFocus').checked=state.widgets.focus!==false; $('sLayout').value=state.layout; $('sTapAnim').value=state.tapAnim||'pop'; $('sIStyleQ').value=state.iconStyle;
   $('sFoldStyle').value=state.showFolders?state.foldStyle:'off'; fillFoldPick();
   $('sTextS').value=state.textS||100; $('sTextSv').textContent=(state.textS||100)+'%'; $('sTextW').value=state.textW||'600';
   $('sPanel').value=state.lspHide?'hidden':(state.panelSide||'right'); $('sGIcons').value=state.groupIcons||'emoji';
@@ -2139,13 +2100,6 @@ $('dMed').onclick=openMed; $('medClose').onclick=closeMed;
 $('medSound').onchange=e=>{ playSound(e.target.value); state.medSound=e.target.value; save(); };
 $('medMin').onchange=e=>{ const m=+e.target.value; state.medMin=m; save(); medEnd=m?Date.now()+m*60000:0; };
 
-/* ===== Passcode (LSP Pro) — a privacy screen for this page ===== */
-async function sha(t){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('glassNT:'+t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
-function showLock(){ if(!state.pinHash) return; $('lock').classList.add('open'); setTimeout(()=>$('lockIn').focus(),50); }
-$('lockIn').addEventListener('keydown',async e=>{ if(e.key!=='Enter') return; if(await sha($('lockIn').value)===state.pinHash){ $('lock').classList.remove('open'); $('lockIn').value=''; $('lockErr').textContent=''; $('q').focus(); } else { $('lockErr').textContent='Wrong passcode'; $('lockIn').select(); } });
-$('pinSet').onclick=async()=>{ const a=$('pinNew').value.trim(); if(!/^\d{4,8}$/.test(a)){ alert('Use 4–8 digits'); return; } state.pinHash=await sha(a); $('pinNew').value=''; save({noPush:true}); fillPin(); toast('Passcode set — it will be asked each time the page opens'); };
-$('pinOff').onclick=async()=>{ const a=prompt('Enter the current passcode to remove it'); if(a==null) return; if(await sha(a)===state.pinHash){ state.pinHash=''; save({noPush:true}); fillPin(); toast('Passcode removed'); } else alert('Wrong passcode'); };
-function fillPin(){ $('pinState').textContent=state.pinHash?'On':'Off'; $('pinOff').style.display=state.pinHash?'':'none'; }
 
 /* ===== Clock designs ===== */
 function drawAnalog(d){
@@ -2181,7 +2135,7 @@ function fullRender(){
   applyLook(); applyBg(); renderWidgets(); renderPanel(); renderGroupList(); renderTodos(); $('notesArea').value=state.notes||''; tick();
   setSyncStatus('');
 }
-fullRender(); setInterval(tick,1000); renderFocus(); showLock(); $('medSound').value=state.medSound||'none'; $('medMin').value=String(state.medMin??5);
+fullRender(); setInterval(tick,1000); renderFocus(); $('medSound').value=state.medSound||'none'; $('medMin').value=String(state.medMin??5);
 /* ===== always run the newest version: check GitHub, reload once if a newer file is there ===== */
 const APP_VER='2026.11.15-r33';
 if(location.protocol==='https:' && navigator.onLine){
@@ -2197,47 +2151,6 @@ addEventListener('offline',()=>toast('Offline — showing saved shortcuts'));
 addEventListener('online',()=>{ toast('Back online'); renderWidgets(); });
 if(state.sync.auto && ls(TOKENKEY) && state.sync.gistId) cloudPull(true);
 
-/* ===== YouTube frame (r29) ===== */
-function ytEmbed(u){
-  try{ u=u.trim(); if(!/^https?:/i.test(u)) u='https://'+u; const x=new URL(u), h=x.hostname.replace(/^www\.|^m\./,'');
-    let id='', list=x.searchParams.get('list')||'', t=x.searchParams.get('t')||x.searchParams.get('start')||'';
-    if(h==='youtu.be') id=x.pathname.slice(1).split('/')[0];
-    else if(/youtube(-nocookie)?\.com$/.test(h)){
-      const m=x.pathname.match(/^\/(?:embed|shorts|live|v)\/([\w-]{6,})/); if(m) id=m[1]; else id=x.searchParams.get('v')||'';
-      const ch=x.pathname.match(/^\/channel\/(UC[\w-]+)/); if(!id&&!list&&ch) return {src:`https://www.youtube.com/embed/live_stream?channel=${ch[1]}&autoplay=1`,label:'Live channel'};
-    } else return null;
-    if(!id&&!list) return null;
-    const q=new URLSearchParams({autoplay:'1',rel:'0',modestbranding:'1'}); if(list) q.set('list',list); if(t) q.set('start',String(parseInt(t)||0));
-    return {src:`https://www.youtube-nocookie.com/embed/${id||'videoseries'}?${q}`,label:list&&!id?'Playlist':'Video'};
-  }catch(e){ return null; }
-}
-function ytState(){ if(!state.yt) state.yt={url:'',hist:[],x:40,y:null,w:480,h:330,open:false,mini:false}; return state.yt; }
-function ytPlay(u,silent){
-  const e=ytEmbed(u); if(!e){ if(!silent) toast('That is not a YouTube video, playlist or live link'); return; }
-  const Y=ytState(); Y.url=u; Y.hist=[u,...(Y.hist||[]).filter(x=>x!==u)].slice(0,6);
-  $('ytFrame').src=e.src; $('ytFrame').style.display=''; $('ytEmpty').style.display='none'; $('ytUrl').value=u; $('ytTitle').textContent='▶︎ '+e.label;
-  ytChips(); save();
-}
-function ytChips(){ const c=$('ytChips'), Y=ytState(); c.innerHTML=''; (Y.hist||[]).forEach((u,i)=>{ const s=document.createElement('span'); s.textContent=(i+1)+' · '+u.replace(/^https?:\/\/(www\.)?/,''); s.title=u; s.onclick=()=>ytPlay(u); c.append(s); }); c.style.display=(Y.hist||[]).length?'':'none'; }
-function ytPlace(){ const b=$('ytBox'), Y=ytState(); b.style.width=Math.min(Y.w||480,innerWidth-20)+'px'; b.style.height=Math.min(Y.h||330,innerHeight-20)+'px';
-  b.style.left=Math.max(0,Math.min(Y.x??40,innerWidth-120))+'px'; if(Y.y==null){ b.style.top=''; b.style.bottom='40px'; } else { b.style.bottom='auto'; b.style.top=Math.max(0,Math.min(Y.y,innerHeight-44))+'px'; } b.classList.toggle('mini',!!Y.mini); }
-function ytOpen(on){ const Y=ytState(); Y.open=on===undefined?!Y.open:on; $('ytBox').classList.toggle('show',Y.open);
-  if(Y.open){ ytPlace(); ytChips(); if(Y.url && !$('ytFrame').src) ytPlay(Y.url,true); if(!Y.url) setTimeout(()=>$('ytUrl').focus(),50); }
-  else { $('ytFrame').removeAttribute('src'); $('ytFrame').style.display='none'; $('ytEmpty').style.display=''; }
-  save(); }
-$('drawerYT').onclick=e=>{ e.stopPropagation(); ytOpen(); };
-$('ytClose').onclick=()=>ytOpen(false);
-$('ytMin').onclick=()=>{ const Y=ytState(); Y.mini=!Y.mini; ytPlace(); save(); };
-$('ytUrl').addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter') ytPlay($('ytUrl').value); });
-$('ytUrl').addEventListener('paste',()=>setTimeout(()=>ytPlay($('ytUrl').value,true),30));
-(()=>{ const bar=$('ytBar'), box=$('ytBox'); let d=null;
-  bar.addEventListener('mousedown',e=>{ if(e.target.closest('input,.yb')) return; const r=box.getBoundingClientRect(); d={dx:e.clientX-r.left,dy:e.clientY-r.top}; $('ytFrame').style.pointerEvents='none'; e.preventDefault(); });
-  addEventListener('mousemove',e=>{ if(!d) return; box.style.bottom='auto'; box.style.left=Math.max(0,Math.min(e.clientX-d.dx,innerWidth-120))+'px'; box.style.top=Math.max(0,Math.min(e.clientY-d.dy,innerHeight-44))+'px'; });
-  addEventListener('mouseup',()=>{ if(!d) return; d=null; $('ytFrame').style.pointerEvents=''; const r=box.getBoundingClientRect(), Y=ytState(); Y.x=r.left; Y.y=r.top; save(); });
-  new ResizeObserver(()=>{ if(box.classList.contains('mini')||!box.classList.contains('show')) return; const Y=ytState(); const w=box.offsetWidth,h=box.offsetHeight; if(Math.abs((Y.w||0)-w)>2||Math.abs((Y.h||0)-h)>2){ Y.w=w; Y.h=h; clearTimeout(ytState._t); ytState._t=setTimeout(()=>save({noPush:true}),400); } }).observe(box);
-  document.addEventListener('keydown',e=>{ if(e.key.toLowerCase()==='y' && !e.metaKey && !e.ctrlKey && !/input|textarea|select/i.test(document.activeElement.tagName) && !document.activeElement.isContentEditable){ e.preventDefault(); ytOpen(); } });
-})();
-if(ytState().open) setTimeout(()=>ytOpen(true),300);
 </script>
 </body>
 </html>
