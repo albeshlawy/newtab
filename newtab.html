@@ -703,6 +703,16 @@ body.layout-lsp .sn-tab.on{background:linear-gradient(135deg,#6fd3e3,#3fb4c9);co
 body.layout-lsp .sn-tab:hover{transform:translateY(-2px);background:rgba(111,211,227,.18)}
 body.layout-lsp .sn-tab.on:hover{background:linear-gradient(135deg,#6fd3e3,#3fb4c9)}
 body.layout-lsp.sn-open main{padding-top:206px!important}
+
+/* smaller group cards */
+body.layout-lsp .sn-tabs{border-radius:16px;padding:6px 10px;gap:7px;top:calc(100% + 6px)}
+body.layout-lsp .sn-tab{grid-template-columns:22px 1fr;column-gap:7px;min-width:104px;max-width:150px;padding:5px 10px;border-radius:11px;font-size:12.5px}
+body.layout-lsp .sn-tab .sn-ic{font-size:16px;width:22px;height:22px}
+body.layout-lsp .sn-tab i{font-size:10px}
+body.layout-lsp .sn-tab i:after{content:""}
+body.layout-lsp.sn-open main{padding-top:150px!important}
+body.layout-lsp.sn-open .mini-wx{top:140px!important}
+@media(max-width:760px){body.layout-lsp.sn-open main{padding-top:170px!important}body.layout-lsp.sn-open .mini-wx{top:150px!important}}
 </style>
 </head>
 <body>
