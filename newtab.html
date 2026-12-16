@@ -797,7 +797,7 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
       <label>Tap animation</label>
       <select id="sTapAnim"><option value="pop">Bounce + ripple</option><option value="spin">Spin (3D flip)</option><option value="zoom">Zoom out</option><option value="none">None</option></select>
       <label>Icon style</label>
-      <select id="sIStyleQ"><optgroup label="Cards — NovaDial family"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-glow">Cards — colour glow</option><option value="card-dark">Cards — dark glass</option><option value="card-light">Cards — frosted white</option><option value="card-big">Cards — big icons</option><option value="card-clean">Cards — frame only on hover</option><option value="card-plate">Cards — white icon tiles</option><option value="card-round">Cards — round icons</option><option value="card-wide">Cards — wide (icon + name)</option></optgroup><optgroup label="Thumbnails"><option value="thumb">Thumbnails (LSP)</option></optgroup></select>
+      <select id="sIStyleQ"><optgroup label="Cards"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-dark">Cards — dark glass</option><option value="card-clean">Cards — frame only on hover</option><option value="card-wide">Cards — wide (icon + name)</option></optgroup></select>
       <label>Shortcuts</label>
       <div class="quick">
         <div class="qbtn" id="qEdit">✎ Edit</div>
@@ -824,7 +824,7 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
       <label class="check"><input type="checkbox" id="sShowDate"><span>Show date</span></label>
       <label class="check"><input type="checkbox" id="sShowGreet"><span>Show greeting</span></label>
       <label>Icon style</label>
-      <select id="sIStyle"><optgroup label="Cards — NovaDial family"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-glow">Cards — colour glow</option><option value="card-dark">Cards — dark glass</option><option value="card-light">Cards — frosted white</option><option value="card-big">Cards — big icons</option><option value="card-clean">Cards — frame only on hover</option><option value="card-plate">Cards — white icon tiles</option><option value="card-round">Cards — round icons</option><option value="card-wide">Cards — wide (icon + name)</option></optgroup><optgroup label="Thumbnails"><option value="thumb">Thumbnails (LSP)</option></optgroup></select>
+      <select id="sIStyle"><optgroup label="Cards"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-dark">Cards — dark glass</option><option value="card-clean">Cards — frame only on hover</option><option value="card-wide">Cards — wide (icon + name)</option></optgroup></select>
       <label>Grid alignment</label>
       <select id="sAlign"><option value="fill">Fill width</option><option value="center">Center</option><option value="left">Left</option></select>
       <label class="check"><input type="checkbox" id="sTitles"><span>Show names under icons</span></label>
@@ -1073,9 +1073,9 @@ function normalize(s){
   if(!s._bgFix){ s._bgFix=1; if((s.dim||0)>30) s.dim=20; if((s.blur||0)>4) s.blur=0; }
   s.img=Object.assign({src:'logo',fit:'fit',bg:'auto',frame:'none',size:100,shadow:true,thumbW:200},s.img||{});
   s.layout='lsp'; s.dock=false; s.groupNav='right'; s.hoverEdge=false; s.widgets=Object.assign({},s.widgets||{},{clocks:false,prayer:false,hijri:false,focus:false});
-  if(!/^(card|thumb)/.test(s.iconStyle||'')) s.iconStyle='card';
+  if(!['card','card-3d','card-dark','card-clean','card-wide'].includes(s.iconStyle)) s.iconStyle='card-wide';
   if(!s._noDock){ s._noDock=1; s.dock=false; }
-  if(!s._lspInit){ s._lspInit=1; s.layout='lsp'; s.iconStyle='thumb'; s.show={clock:false,date:false,greet:false}; }
+  if(!s._lspInit){ s._lspInit=1; s.layout='lsp'; s.iconStyle='card-wide'; s.show={clock:false,date:false,greet:false}; }
   s.groups.forEach(g=>(g.tiles||[]).forEach(t=>{ if(t.icon && !t.iconType) t.iconType='url'; }));
   if(!Array.isArray(s.todos)) s.todos=[];
   if(!s.bg) s.bg='calm:wave-midnight';
