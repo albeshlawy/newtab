@@ -720,6 +720,46 @@ body.layout-lsp .sn-tabs{position:static!important;top:auto;left:auto;right:auto
 body.layout-lsp.sn-open main{padding-top:118px!important}
 body.layout-lsp.sn-open .mini-wx{top:88px!important}
 @media(max-width:760px){body.layout-lsp.sn-open .sitenav{flex-wrap:wrap}body.layout-lsp .sn-tabs{order:3;flex-basis:100%}body.layout-lsp.sn-open main{padding-top:170px!important}}
+/* calm & refined: bare name, hidden groups, text-only tabs with a hairline */
+body.layout-lsp .sitenav{top:0!important;left:0!important;transform:none!important;width:100%!important;min-width:0!important;max-width:none!important;padding:28px 44px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;align-items:center;justify-content:space-between;flex-wrap:wrap;pointer-events:none}
+body.layout-lsp .sitenav>*{pointer-events:auto}
+body.layout-lsp .sn-brand{font-family:var(--site-serif);font-weight:300;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.78);padding:0!important;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+body.layout-lsp .sn-tools{gap:2px;opacity:.55;transition:opacity .35s}
+body.layout-lsp .sitenav:hover .sn-tools,body.layout-lsp.sn-open .sn-tools{opacity:1}
+body.layout-lsp .sn-b{width:34px;height:34px;background:none!important;border:0!important;color:rgba(255,255,255,.8);font-size:15px;border-radius:50%;box-shadow:none}
+body.layout-lsp .sn-b:hover{color:#6fd3e3;background:rgba(255,255,255,.06)!important}
+body.layout-lsp.sn-open .sn-b#snGroups,body.edit .sn-b#snEdit{background:none!important;color:#6fd3e3}
+body.layout-lsp .sn-tabs{display:flex!important;order:3;flex:0 0 100%!important;position:static!important;padding:0 0 0!important;margin:0;gap:30px;overflow-x:auto;overflow-y:hidden;justify-content:flex-start!important;max-height:0;opacity:0;transform:translateY(-6px);transition:max-height .45s cubic-bezier(.2,.7,.2,1),opacity .35s,transform .45s,margin .45s;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%)}
+body.layout-lsp .sn-tabs::before,body.layout-lsp .sn-tabs::after{content:"";flex:1 0 0}
+body.layout-lsp.sn-open .sn-tabs{max-height:60px;opacity:1;transform:none;margin-top:14px}
+body.layout-lsp .sn-tab{display:block!important;flex:none;min-width:0!important;max-width:none!important;padding:8px 2px 9px!important;border:0!important;border-bottom:1px solid transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;font-family:var(--site-sans,inherit);font-weight:400;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);transition:color .25s,border-color .25s}
+body.layout-lsp .sn-tab .sn-ic,body.layout-lsp .sn-tab i{display:none!important}
+body.layout-lsp .sn-tab .sn-tt{font-weight:400;overflow:visible}
+body.layout-lsp .sn-tab:hover{color:#fff!important;background:none!important}
+body.layout-lsp .sn-tab.on,body.layout-lsp .sn-tab.on:hover{color:#6fd3e3!important;background:none!important;border-bottom-color:rgba(111,211,227,.75)!important}
+body.layout-lsp.sn-open main{padding-top:150px!important}
+body.layout-lsp.sn-open .mini-wx,body.layout-lsp .mini-wx{top:auto!important;bottom:26px;right:34px!important;transform:none;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;opacity:.85}
+@media(max-width:760px){body.layout-lsp .sitenav{padding:18px 18px 0!important}body.layout-lsp .sn-brand{display:block;font-size:11px;letter-spacing:.26em}body.layout-lsp .sn-tabs{gap:22px}body.layout-lsp.sn-open main{padding-top:140px!important}body.layout-lsp .mini-wx{bottom:14px;right:16px!important}}
+/* calm body: hairline search, quiet tiles, light type */
+body.layout-lsp .sn-tabs{padding:0 64px!important;margin-left:-44px;margin-right:-44px;flex-basis:calc(100% + 88px)!important}
+body.layout-lsp .search{border-radius:0!important;background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.22)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:4px 4px 4px 2px;transition:border-color .3s}
+body.layout-lsp .search:focus-within{border-bottom-color:rgba(111,211,227,.8)!important}
+body.layout-lsp .search::before{display:none!important}
+body.layout-lsp .search input{font-weight:300;letter-spacing:.02em}
+body.layout-lsp .search span.ic{opacity:.5}
+body.layout-lsp .search select{background:none!important;border:0!important;color:rgba(255,255,255,.6);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+body.layout-lsp .greet{font-weight:300!important;letter-spacing:.04em;opacity:.8}
+body.layout-lsp .clock{font-weight:200!important;letter-spacing:.02em}
+body.layout-lsp .clock *{font-weight:inherit}
+body.layout-lsp .date{font-weight:300;letter-spacing:.2em;text-transform:uppercase;font-size:12px!important;opacity:.6}
+body.layout-lsp .panel-title{font-weight:300!important;font-size:22px!important;letter-spacing:.02em}
+body.layout-lsp .panel-title:before{width:1px!important;height:22px!important;border-radius:0!important;box-shadow:none!important;background:rgba(111,211,227,.8)!important}
+body.layout-lsp .tile{background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:12px!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;transition:border-color .25s,background .25s}
+body.layout-lsp .tile::before,body.layout-lsp .tile::after{display:none!important}
+body.layout-lsp .tile:hover{background:rgba(255,255,255,.07)!important;border-color:rgba(111,211,227,.55)!important}
+body.layout-lsp .tile .label{font-weight:400!important;letter-spacing:.02em}
+body.layout-lsp .tile .icon3d{filter:saturate(.7);opacity:.92;box-shadow:none!important}
+body.layout-lsp .tile:hover .icon3d{filter:none;opacity:1}
 </style>
 </head>
 <body>
