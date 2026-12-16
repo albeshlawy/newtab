@@ -609,6 +609,36 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
   body.ist-card:not(.ist-card-clean) .tile{border-color:rgba(111,211,227,.30)!important;border-radius:16px;box-shadow:0 10px 24px -12px rgba(0,0,0,.65),0 0 16px rgba(23,195,214,.10),inset 0 1px 0 rgba(255,255,255,.14)!important}
   body.ist-card .tile:hover{box-shadow:0 16px 30px -14px rgba(0,0,0,.75),0 0 24px rgba(23,195,214,.26)!important}
   @media(prefers-reduced-motion:reduce){body.ist-card .tile::before{animation:none}}
+
+  /* ---- Settings: tidy two-column layout ---- */
+  .modal.wide{width:min(760px,94vw);padding:22px 24px 0}
+  #setModal .modal.wide{height:min(660px,88vh)}
+  .modal.wide h3{font-family:var(--site-serif);font-weight:600;margin-bottom:12px}
+  .modal.wide .tabs{position:sticky;top:-22px;z-index:6;margin:0 -24px 14px;padding:10px 24px 12px;gap:4px;flex-wrap:nowrap;overflow-x:auto;background:linear-gradient(180deg,rgba(14,26,44,.96),rgba(14,26,44,.88));border-bottom:1px solid rgba(111,211,227,.16)}
+  .modal.wide .tab{padding:7px 13px;border-radius:999px;font-size:13px;white-space:nowrap;background:rgba(255,255,255,.06);border:1px solid transparent;font-weight:600}
+  .modal.wide .tab:hover{background:rgba(111,211,227,.12)}
+  .modal.wide .tab.active{background:var(--site-cyan);color:#0a1220;border-color:var(--site-cyan)}
+  .modal.wide .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+  .modal.wide .sgrid .fld{min-width:0}
+  .modal.wide .sgrid .fld.gone{display:none!important}
+  .modal.wide .sec{padding:4px 0 10px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .modal.wide .sec:last-of-type{border-bottom:0}
+  .modal.wide .sec h4{margin:14px 0 4px;font-family:var(--site-serif);font-size:15px;font-weight:600;color:var(--site-cyan);text-transform:none;letter-spacing:.2px}
+  .modal.wide .schecks{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:6px}
+  .modal.wide .schecks .check{margin-top:8px;font-size:13.5px}
+  .modal.wide label{margin:10px 0 5px;font-size:12.5px}
+  .modal.wide label.check{display:flex;align-items:center;gap:9px;margin:8px 0 0;font-size:13.5px;color:inherit}
+  .modal.wide input:not([type=range]):not([type=checkbox]):not([type=color]),.modal.wide select{padding:9px 12px;font-size:14px;border-radius:11px;border:1px solid rgba(111,211,227,.22);background:rgba(255,255,255,.06)}
+  .modal.wide input:focus,.modal.wide select:focus{border-color:var(--site-cyan);box-shadow:0 0 0 3px rgba(111,211,227,.14)}
+  .modal.wide input[type=range]{accent-color:var(--site-cyan)}
+  .modal.wide input[type=checkbox]{accent-color:var(--site-cyan)}
+  .modal.wide .range-row{min-height:38px}
+  .modal.wide .actions{position:sticky;bottom:0;margin:18px -24px 0;padding:12px 24px;background:linear-gradient(0deg,rgba(14,26,44,.97),rgba(14,26,44,.88));border-top:1px solid rgba(111,211,227,.16);z-index:6}
+  @media(max-width:640px){.modal.wide .sgrid,.modal.wide .schecks{grid-template-columns:1fr}}
+  /* tile frame glow only on hover; softer shine in the site's cyan */
+  body.ist-card .tile::before,.tile.lsp::before{opacity:0;animation-play-state:paused;transition:opacity .25s}
+  body.ist-card .tile:hover::before,.tile.lsp:hover::before{opacity:1;animation-play-state:running}
+  body.tilt3d.ist-card .tile::after{background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(111,211,227,.22),rgba(111,211,227,.05) 38%,rgba(111,211,227,0) 62%)}
 </style>
 </head>
 <body>
@@ -788,16 +818,18 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
     </div>
 
     <div class="tabpane active" data-pane="quick">
-      <label style="margin-top:0">Groups panel</label>
-      <select id="sPanel"><option value="right">Right side</option><option value="left">Left side</option><option value="hidden">Hidden — open it with the ❯ arrow</option></select>
-      <label>Group icons</label>
-      <select id="sGIcons"><option value="emoji">Emoji that fits each group (click an icon to change it)</option><option value="books">Books — open for the current group, closed for the others</option></select>
-      <label class="gone">Layout</label>
-      <select id="sLayout" class="gone"><option value="lsp">LSP — groups list on the right, big cards</option><option value="classic">Classic — clock in the middle, group bar</option></select>
-      <label>Tap animation</label>
-      <select id="sTapAnim"><option value="pop">Bounce + ripple</option><option value="spin">Spin (3D flip)</option><option value="zoom">Zoom out</option><option value="none">None</option></select>
-      <label>Icon style</label>
-      <select id="sIStyleQ"><optgroup label="Cards"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-dark">Cards — dark glass</option><option value="card-clean">Cards — frame only on hover</option><option value="card-wide">Cards — wide (icon + name)</option></optgroup></select>
+      <div class="sgrid">
+      <div class="fld"><label>Groups panel</label>
+      <select id="sPanel"><option value="right">Right side</option><option value="left">Left side</option><option value="hidden">Hidden — open it with the ❯ arrow</option></select></div>
+      <div class="fld"><label>Group icons</label>
+      <select id="sGIcons"><option value="emoji">Emoji that fits each group (click an icon to change it)</option><option value="books">Books — open for the current group, closed for the others</option></select></div>
+      <div class="fld gone"><label class="gone">Layout</label>
+      <select id="sLayout" class="gone"><option value="lsp">LSP — groups list on the right, big cards</option><option value="classic">Classic — clock in the middle, group bar</option></select></div>
+      <div class="fld"><label>Tap animation</label>
+      <select id="sTapAnim"><option value="pop">Bounce + ripple</option><option value="spin">Spin (3D flip)</option><option value="zoom">Zoom out</option><option value="none">None</option></select></div>
+      <div class="fld"><label>Icon style</label>
+      <select id="sIStyleQ"><optgroup label="Cards"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-dark">Cards — dark glass</option><option value="card-clean">Cards — frame only on hover</option><option value="card-wide">Cards — wide (icon + name)</option></optgroup></select></div>
+      </div>
       <label>Shortcuts</label>
       <div class="quick">
         <div class="qbtn" id="qEdit">✎ Edit</div>
@@ -812,23 +844,30 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
     </div>
 
     <div class="tabpane" data-pane="general">
-      <label>Your name</label><input id="sName">
-      <label>Font</label><select id="sFont"></select>
-      <label>Text size</label><div class="range-row"><input type="range" id="sTextS" min="80" max="150" step="5"><b id="sTextSv"></b></div>
-      <label>Text weight</label><select id="sTextW"><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semi-bold</option><option value="700">Bold</option></select>
-      <label>Clock design</label><select id="sClockStyle"><option value="digital">Digital</option><option value="thin">Digital — thin</option><option value="analog">Analog</option></select>
-      <label>Clock font</label><select id="sCFont"></select>
-      <label>Clock size</label><div class="range-row"><input type="range" id="sClockS" min="50" max="180" step="5"><b id="sClockSv"></b></div>
-      <label>Widget size</label><div class="range-row"><input type="range" id="sWS" min="70" max="150" step="5"><b id="sWSv"></b></div>
-      <label class="check"><input type="checkbox" id="sShowClock"><span>Show clock</span></label>
-      <label class="check"><input type="checkbox" id="sShowDate"><span>Show date</span></label>
-      <label class="check"><input type="checkbox" id="sShowGreet"><span>Show greeting</span></label>
-      <label>Icon style</label>
-      <select id="sIStyle"><optgroup label="Cards"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-dark">Cards — dark glass</option><option value="card-clean">Cards — frame only on hover</option><option value="card-wide">Cards — wide (icon + name)</option></optgroup></select>
-      <label>Grid alignment</label>
-      <select id="sAlign"><option value="fill">Fill width</option><option value="center">Center</option><option value="left">Left</option></select>
-      <label class="check"><input type="checkbox" id="sTitles"><span>Show names under icons</span></label>
-      <label class="check"><input type="checkbox" id="sFull"><span>Let the image fill the whole icon (for photo icons)</span></label>
+      <div class="sec"><h4>Text</h4><div class="sgrid">
+        <div class="fld"><label>Your name</label><input id="sName"></div>
+        <div class="fld"><label>Font</label><select id="sFont"></select></div>
+        <div class="fld"><label>Text size</label><div class="range-row"><input type="range" id="sTextS" min="80" max="150" step="5"><b id="sTextSv"></b></div></div>
+        <div class="fld"><label>Text weight</label><select id="sTextW"><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semi-bold</option><option value="700">Bold</option></select></div>
+        <div class="fld"><label>Greeting</label><select id="sGreet"><option value="dynamic">Dynamic (with a short message)</option><option value="simple">Simple</option></select></div>
+      </div></div>
+      <div class="sec"><h4>Clock &amp; date</h4><div class="sgrid">
+        <div class="fld"><label>Clock design</label><select id="sClockStyle"><option value="digital">Digital</option><option value="thin">Digital — thin</option><option value="analog">Analog</option></select></div>
+        <div class="fld"><label>Clock font</label><select id="sCFont"></select></div>
+        <div class="fld"><label>Clock size</label><div class="range-row"><input type="range" id="sClockS" min="50" max="180" step="5"><b id="sClockSv"></b></div></div>
+        <div class="fld"><label>Widget size</label><div class="range-row"><input type="range" id="sWS" min="70" max="150" step="5"><b id="sWSv"></b></div></div>
+      </div>
+      <div class="schecks"><label class="check"><input type="checkbox" id="sShowClock"><span>Show clock</span></label><label class="check"><input type="checkbox" id="sShowDate"><span>Show date</span></label><label class="check"><input type="checkbox" id="sShowGreet"><span>Show greeting</span></label><label class="check"><input type="checkbox" id="s24"><span>24-hour clock</span></label></div></div>
+      <div class="sec"><h4>Cards &amp; grid</h4><div class="sgrid">
+        <div class="fld"><label>Icon size</label><select id="sSize"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select></div>
+        <div class="fld"><label>Icon shape</label><select id="sIShape"><option value="rounded">Rounded</option><option value="circle">Circle</option><option value="square">Square</option></select></div>
+        <div class="fld"><label>Grid alignment</label><select id="sAlign"><option value="fill">Fill width</option><option value="center">Center</option><option value="left">Left</option></select></div>
+        <div class="fld"><label>Glass style</label><select id="sGlass"><option value="frosted">Frosted glass</option><option value="clear">Clear glass</option><option value="dark">Dark tint</option><option value="oled">OLED pure black</option></select></div>
+        <div class="fld"><label>Columns</label><div class="range-row"><input type="range" id="sCols" min="0" max="12" step="1"><b id="sColsv"></b></div></div>
+        <div class="fld"><label>Content width</label><div class="range-row"><input type="range" id="sWidth" min="50" max="100" step="5"><b id="sWidthv"></b></div></div>
+      </div>
+      <div class="schecks"><label class="check"><input type="checkbox" id="sTitles"><span>Show names under icons</span></label><label class="check"><input type="checkbox" id="sFull"><span>Let the image fill the whole icon (photo icons)</span></label><label class="check"><input type="checkbox" id="sMost"><span>Show “Most used” group</span></label><label class="check"><input type="checkbox" id="sNewTab"><span>Open shortcuts in a new browser tab</span></label></div></div>
+      <div class="gone"><label>Icon style</label><select id="sIStyle"><optgroup label="Cards"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-dark">Cards — dark glass</option><option value="card-clean">Cards — frame only on hover</option><option value="card-wide">Cards — wide (icon + name)</option></optgroup></select>
       <label class="gone">Groups menu</label>
       <select class="gone" id="sNav"><option value="menu">Workspace menu (top-left, like NovaDial)</option><option value="drawer">Side panel — left</option><option value="right">Side panel — right (like LSP)</option></select>
       <label class="gone">Groups on the main screen</label>
@@ -836,20 +875,8 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
       <div class="fold-pick gone" id="sFoldList"></div>
       <div class="hint gone">Tick up to 8 groups to show on the main screen (name bar or folders). The rest stay under ⋯ / the menu.</div>
       <label class="check gone"><input type="checkbox" id="sDock"><span>Bottom toolbar (⚙︎ ▦ ☑︎ ✎ 🧘) — off by default; the same buttons are in the Groups header</span></label>
-      <label class="check"><input type="checkbox" id="sMost"><span>Show “Most used” group (learns from your clicks)</span></label>
-      <label>Greeting</label>
-      <select id="sGreet"><option value="dynamic">Dynamic (with a short message)</option><option value="simple">Simple</option></select>
-      <label>Columns</label><div class="range-row"><input type="range" id="sCols" min="0" max="12" step="1"><b id="sColsv"></b></div>
-      <label>Content width</label><div class="range-row"><input type="range" id="sWidth" min="50" max="100" step="5"><b id="sWidthv"></b></div>
-      <label>Icon shape</label>
-      <select id="sIShape"><option value="rounded">Rounded</option><option value="circle">Circle</option><option value="square">Square</option></select>
-      <label class="check"><input type="checkbox" id="s24"><span>24-hour clock</span></label>
-      <label class="check"><input type="checkbox" id="sNewTab"><span>Open shortcuts in a new browser tab</span></label>
       <label class="check gone"><input type="checkbox" id="sHover"><span>Open the groups panel when the mouse touches the left edge</span></label>
-      <label>Icon size</label>
-      <select id="sSize"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select>
-      <label>Glass style</label>
-      <select id="sGlass"><option value="frosted">Frosted glass</option><option value="clear">Clear glass</option><option value="dark">Dark tint</option><option value="oled">OLED pure black</option></select>
+      </div>
     </div>
 
     <div class="tabpane" data-pane="icons">
