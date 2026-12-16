@@ -1,8 +1,8 @@
-/* Glass New Tab — offline support (fast: cache first, refresh in background) */
-const CACHE='glass-newtab-v5';
-const ASSETS='glass-newtab-assets-v5';
+/* Glass New Tab — offline support (page: network first, offline copy as fallback) */
+const CACHE='glass-newtab-v6';
+const ASSETS='glass-newtab-assets-v6';
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./newtab.html'])).then(()=>self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c=>fetch('./newtab.html',{cache:'reload'}).then(r=>c.put('./newtab.html',r))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==ASSETS).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
@@ -13,10 +13,10 @@ self.addEventListener('fetch',e=>{
   // The page: show the saved copy instantly, fetch the newest version in the background for next time
   if(req.mode==='navigate' || (url.origin===location.origin && url.pathname.endsWith('.html'))){
     e.respondWith(caches.open(CACHE).then(async c=>{
+      // network first so a new upload shows at once; the saved copy is used only when offline
+      try{ const r=await fetch(req.url,{cache:'no-store',credentials:'same-origin'}); if(r&&r.ok){ c.put('./newtab.html',r.clone()); return r; } }catch(_){}
       const hit=await c.match('./newtab.html');
-      const net=fetch(req.url,{cache:'no-store',credentials:'same-origin'}).then(r=>{ if(r&&r.ok) c.put('./newtab.html',r.clone()); return r; });
-      if(hit){ e.waitUntil(net.catch(()=>{})); return hit; }
-      return net.catch(()=>new Response('Offline',{status:503}));
+      return hit||new Response('Offline',{status:503});
     }));
     return;
   }
