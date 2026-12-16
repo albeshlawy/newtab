@@ -619,6 +619,14 @@ try{ const f=JSON.parse(localStorage.getItem('glassNewTab.fontFam')||'null');
   .icon-btn:hover{background:rgba(111,211,227,.16)}
   .btn.primary,.btn.solid{background:var(--site-cyan);color:#0a1220;border-color:var(--site-cyan)}
   @media(prefers-reduced-motion:reduce){.search::before,.drawer.glass::before,.tile.lsp::before{animation:none}}
+  /* site look for the Cards style (the style in use) */
+  body.ist-card:not(.ist-card-glow) .tile::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:3;
+    background:conic-gradient(from var(--a),rgba(111,211,227,0) 0 52%,rgba(23,195,214,.9) 70%,#d9fbff 76%,rgba(23,195,214,.9) 82%,rgba(111,211,227,0) 96%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ntOrbit 9s linear infinite}
+  body.ist-card .tile:nth-child(2n)::before{animation-delay:-2.5s}body.ist-card .tile:nth-child(3n)::before{animation-delay:-5s}
+  body.ist-card:not(.ist-card-clean) .tile{border-color:rgba(111,211,227,.30)!important;border-radius:16px;box-shadow:0 10px 24px -12px rgba(0,0,0,.65),0 0 16px rgba(23,195,214,.10),inset 0 1px 0 rgba(255,255,255,.14)!important}
+  body.ist-card .tile:hover{box-shadow:0 16px 30px -14px rgba(0,0,0,.75),0 0 24px rgba(23,195,214,.26)!important}
+  @media(prefers-reduced-motion:reduce){body.ist-card .tile::before{animation:none}}
 </style>
 </head>
 <body>
