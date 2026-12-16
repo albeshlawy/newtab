@@ -675,6 +675,11 @@ body.layout-lsp.sn-open .sn-tabs{display:flex}
 body.layout-lsp.sn-open .sn-b#snGroups{background:#6fd3e3;color:#07202a}
 body.layout-lsp .mini-wx{top:88px!important;right:24px!important;transform:scale(.92);transform-origin:top right}
 @media(max-width:760px){body.layout-lsp .sitenav{width:94vw!important}body.layout-lsp .mini-wx{top:76px!important;right:12px!important}}
+
+/* all group tabs visible: wrap instead of clipping */
+body.layout-lsp .sn-tabs{flex-wrap:wrap;overflow:visible;justify-content:center;row-gap:6px}
+body.layout-lsp.sn-open .sitenav{border-radius:28px;align-items:flex-start}
+body.layout-lsp.sn-open .sn-brand{padding-top:9px}
 </style>
 </head>
 <body>
@@ -1463,7 +1468,7 @@ function renderSiteTabs(){
   const mk=(label,count,on,fn)=>{ const t=document.createElement('div'); t.className='sn-tab'+(on?' on':''); t.innerHTML=esc(label)+(count!=null?` <i>${count}</i>`:''); t.onclick=fn; box.append(t); return t; };
   if(state.mostUsed) mk('★ Most used',mostUsedTiles().length,state.openGroup===-2,()=>{ state.openGroup=-2; save(); renderPanel(); renderGroupList(); });
   state.groups.forEach((g,gi)=>mk(g.title,g.tiles.length,gi===state.openGroup,()=>{ state.openGroup=gi; save(); renderPanel(); renderGroupList(); }));
-  const on=box.querySelector('.on'); if(on&&on.scrollIntoView) on.scrollIntoView({block:'nearest',inline:'center'});
+  
 }
 (function(){ const _rgl=renderGroupList; renderGroupList=function(){ _rgl.apply(this,arguments); renderSiteTabs(); };
   const q=id=>document.getElementById(id);
