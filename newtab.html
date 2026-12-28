@@ -956,7 +956,7 @@ body.layout-lsp .sn-b#snGroups{white-space:nowrap}
       <div class="fld"><label>Tap animation</label>
       <select id="sTapAnim"><option value="pop">Bounce + ripple</option><option value="spin">Spin (3D flip)</option><option value="zoom">Zoom out</option><option value="none">None</option></select></div>
       <div class="fld"><label>Icon style</label>
-      <select id="sIStyleQ"><optgroup label="Cards"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-dark">Cards — dark glass</option><option value="card-clean">Cards — frame only on hover</option><option value="card-wide">Cards — wide (icon + name)</option></optgroup></select></div>
+      <select id="sIStyleQ"><optgroup label="Cards"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-dark">Cards — dark glass</option><option value="card-clean">Cards — frame only on hover</option><option value="card-wide">Cards — wide (icon + name)</option><option value="card-wide-glass">Cards — wide glass (top-bar look)</option><option value="card-wide-pill">Cards — wide capsule</option><option value="card-wide-accent">Cards — wide with colour edge</option><option value="card-wide-compact">Cards — wide compact</option></optgroup></select></div>
       </div>
       <label>Shortcuts</label>
       <div class="quick">
@@ -995,7 +995,7 @@ body.layout-lsp .sn-b#snGroups{white-space:nowrap}
         <div class="fld"><label>Content width</label><div class="range-row"><input type="range" id="sWidth" min="50" max="100" step="5"><b id="sWidthv"></b></div></div>
       </div>
       <div class="schecks"><label class="check"><input type="checkbox" id="sTitles"><span>Show names under icons</span></label><label class="check"><input type="checkbox" id="sFull"><span>Let the image fill the whole icon (photo icons)</span></label><label class="check"><input type="checkbox" id="sMost"><span>Show “Most used” group</span></label><label class="check"><input type="checkbox" id="sNewTab"><span>Open shortcuts in a new browser tab</span></label></div></div>
-      <div class="gone"><label>Icon style</label><select id="sIStyle"><optgroup label="Cards"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-dark">Cards — dark glass</option><option value="card-clean">Cards — frame only on hover</option><option value="card-wide">Cards — wide (icon + name)</option></optgroup></select>
+      <div class="gone"><label>Icon style</label><select id="sIStyle"><optgroup label="Cards"><option value="card">Cards — classic (NovaDial)</option><option value="card-3d">Cards — 3D tilt &amp; shine ★</option><option value="card-dark">Cards — dark glass</option><option value="card-clean">Cards — frame only on hover</option><option value="card-wide">Cards — wide (icon + name)</option><option value="card-wide-glass">Cards — wide glass (top-bar look)</option><option value="card-wide-pill">Cards — wide capsule</option><option value="card-wide-accent">Cards — wide with colour edge</option><option value="card-wide-compact">Cards — wide compact</option></optgroup></select>
       <label class="gone">Groups menu</label>
       <select class="gone" id="sNav"><option value="menu">Workspace menu (top-left, like NovaDial)</option><option value="drawer">Side panel — left</option><option value="right">Side panel — right (like LSP)</option></select>
       <label class="gone">Groups on the main screen</label>
@@ -1046,9 +1046,9 @@ body.layout-lsp .sn-b#snGroups{white-space:nowrap}
     </div>
 
     <div class="tabpane" data-pane="widgets">
-      <label class="check"><input type="checkbox" id="wWeather"><span>Weather</span></label>
+      <label class="check gone"><input type="checkbox" id="wWeather"><span>Weather</span></label>
       <label class="check gone"><input type="checkbox" id="wFocus"><span>Daily focus under the search bar (like LSP)</span></label>
-      <label class="check"><input type="checkbox" id="wMini"><span>Small weather badge in the corner (like LSP)</span></label>
+      <label class="check"><input type="checkbox" id="wMini"><span>Show weather (small, in the corner)</span></label>
       <label class="check gone"><input type="checkbox" id="wClocks"><span>World clocks</span></label>
       <label class="check gone"><input type="checkbox" id="wPrayer"><span>Prayer times</span></label>
       <label class="check gone"><input type="checkbox" id="wHijri"><span>Hijri date under the clock</span></label>
@@ -1227,8 +1227,9 @@ function normalize(s){
   if(!s.foldStyle) s.foldStyle='tabs';
   if(!s._bgFix){ s._bgFix=1; if((s.dim||0)>30) s.dim=20; if((s.blur||0)>4) s.blur=0; }
   s.img=Object.assign({src:'logo',fit:'fit',bg:'auto',frame:'none',size:100,shadow:true,thumbW:200},s.img||{});
-  s.layout='lsp'; s.dock=false; s.groupNav='right'; s.hoverEdge=false; s.widgets=Object.assign({},s.widgets||{},{clocks:false,prayer:false,hijri:false,focus:false});
-  if(!['card','card-3d','card-dark','card-clean','card-wide'].includes(s.iconStyle)) s.iconStyle='card-wide';
+  if(!s._wx1228){ s._wx1228=1; if((s.widgets||{}).weather) s.widgets.mini=true; if(s.widgets) s.widgets.weather=false; } s.layout='lsp'; s.dock=false; s.groupNav='right'; s.hoverEdge=false; s.widgets=Object.assign({},s.widgets||{},{clocks:false,prayer:false,hijri:false,focus:false});
+  if(!['card','card-3d','card-dark','card-clean','card-wide','card-wide-glass','card-wide-pill','card-wide-accent','card-wide-compact'].includes(s.iconStyle)) s.iconStyle='card-wide';
+  if(!s._mu1228){ s._mu1228=1; s.mostUsed=false; if(s.openGroup===-2) s.openGroup=0; }
   if(!s._noDock){ s._noDock=1; s.dock=false; }
   if(!s._lspInit){ s._lspInit=1; s.layout='lsp'; s.iconStyle='card-wide'; s.show={clock:false,date:false,greet:false}; }
   s.groups.forEach(g=>(g.tiles||[]).forEach(t=>{ if(t.icon && !t.iconType) t.iconType='url'; }));
@@ -2128,7 +2129,7 @@ function applyLook(){
   r.setProperty('--clockS',(state.clockS||100)/100); r.setProperty('--wS',(state.wS||100)/100);
   const b=document.body.classList;
   [...b].filter(c=>/^(ist-|ish-|hide-)/.test(c)).forEach(c=>b.remove(c));
-  b.add('ist-'+state.iconStyle); if(/^card-/.test(state.iconStyle)) b.add('ist-card'); b.toggle('tilt3d',state.iconStyle==='card-3d'||(!!state.tilt&&/^card/.test(state.iconStyle))); if(state.iconShape!=='rounded') b.add('ish-'+state.iconShape);
+  b.add('ist-'+state.iconStyle); if(/^card-/.test(state.iconStyle)) b.add('ist-card'); if(/^card-wide/.test(state.iconStyle)) b.add('ist-card-wide'); b.toggle('tilt3d',state.iconStyle==='card-3d'||(!!state.tilt&&/^card/.test(state.iconStyle))); if(state.iconShape!=='rounded') b.add('ish-'+state.iconShape);
   b.remove('align-left','align-center'); if(state.align!=='fill') b.add('align-'+state.align);
   b.toggle('no-titles',!state.titles); document.documentElement.style.setProperty('--textS',(state.textS||100)/100); document.documentElement.style.setProperty('--textW',state.textW||'600'); document.documentElement.style.setProperty('--k',((state.img&&state.img.size)||100)/100); document.documentElement.style.setProperty('--thumbW',((state.img&&state.img.thumbW)||200)+'px'); document.documentElement.style.setProperty('--cb',(state.cardB??45)/100); b.toggle('lsp-left',state.panelSide==='left'); b.toggle('has-dock',!!state.dock); b.toggle('layout-lsp',state.layout==='lsp'); b.toggle('clock-analog',state.clockStyle==='analog'); b.toggle('clock-thin',state.clockStyle==='thin'); b.toggle('lsp-hide',state.layout==='lsp'&&!!state.lspHide); $('drawerTitle').textContent=state.layout==='lsp'?'Groups':'☰ Groups'; b.toggle('icon-full',!!state.iconFull);
   document.querySelector('main').style.maxWidth=(state.width && state.layout!=='lsp')?`min(${state.width}vw,1700px)`:'';
@@ -2363,5 +2364,24 @@ if(state.sync.auto && ls(TOKENKEY) && state.sync.gistId) cloudPull(true);
   show(); sched();
 })();
 </script>
+<style>
+/* v-1228: search like top bar + wide card variants */
+body.layout-lsp .search{border-radius:999px!important;background:linear-gradient(135deg,rgba(19,40,62,.72),rgba(10,18,32,.72))!important;border:1px solid rgba(111,211,227,.3)!important;backdrop-filter:blur(16px) saturate(150%)!important;-webkit-backdrop-filter:blur(16px) saturate(150%)!important;box-shadow:0 14px 40px -16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important;padding:8px 18px 8px 22px!important}
+body.layout-lsp .search:focus-within{border-color:rgba(111,211,227,.75)!important;box-shadow:0 14px 40px -16px rgba(0,0,0,.7),0 0 0 3px rgba(111,211,227,.16),inset 0 1px 0 rgba(255,255,255,.1)!important}
+body.layout-lsp .search-wrap{max-width:760px!important}
+body.layout-lsp .results{border-radius:22px!important;background:linear-gradient(135deg,rgba(19,40,62,.92),rgba(10,18,32,.94))!important;border:1px solid rgba(111,211,227,.3)!important}
+/* wide variants */
+body.ist-card-wide-glass .tile{background:linear-gradient(135deg,rgba(19,40,62,.72),rgba(10,18,32,.72))!important;border:1px solid rgba(111,211,227,.3)!important;border-radius:18px!important;backdrop-filter:blur(12px) saturate(150%);box-shadow:0 10px 26px -14px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)!important}
+body.ist-card-wide-glass .tile:hover{border-color:rgba(111,211,227,.7)!important;box-shadow:0 14px 30px -14px rgba(0,0,0,.8),0 0 18px rgba(111,211,227,.22),inset 0 1px 0 rgba(255,255,255,.12)!important}
+body.ist-card-wide-pill .tile{background:linear-gradient(135deg,rgba(19,40,62,.72),rgba(10,18,32,.72))!important;border:1px solid rgba(111,211,227,.3)!important;border-radius:999px!important;padding:9px 20px 9px 10px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important}
+body.ist-card-wide-pill .tile:hover{border-color:rgba(111,211,227,.7)!important;box-shadow:0 0 16px rgba(111,211,227,.22)!important}
+body.ist-card-wide-pill .icon3d{border-radius:50%!important}
+body.ist-card-wide-accent .tile{background:linear-gradient(135deg,rgba(19,40,62,.6),rgba(10,18,32,.6))!important;border:1px solid rgba(255,255,255,.1)!important;border-inline-start:4px solid var(--bc,#6fd3e3)!important;border-radius:12px!important}
+body.ist-card-wide-accent .tile:hover{background:linear-gradient(135deg,rgba(26,52,80,.8),rgba(12,24,42,.8))!important;border-color:rgba(255,255,255,.22)!important}
+body.ist-card-wide-compact .tiles{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))!important;gap:10px!important}
+body.ist-card-wide-compact .tile{padding:7px 10px!important;border-radius:12px!important;gap:9px!important;background:linear-gradient(135deg,rgba(19,40,62,.6),rgba(10,18,32,.6))!important;border:1px solid rgba(111,211,227,.22)!important}
+body.ist-card-wide-compact .tile .label{font-size:calc(13px*var(--textS))!important}
+body.ist-card-wide-compact .icon3d{width:calc(var(--tile)*.46*var(--k,1))!important;height:calc(var(--tile)*.46*var(--k,1))!important}
+</style>
 </body>
 </html>
