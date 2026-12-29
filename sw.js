@@ -1,8 +1,13 @@
-/* Glass New Tab — offline support (page: network first, offline copy as fallback) */
-const CACHE='glass-newtab-v6';
-const ASSETS='glass-newtab-assets-v6';
+/* Glass New Tab — offline support (page: network first with a 2.5 s limit, saved copy as fallback) */
+const CACHE='glass-newtab-v7';
+const ASSETS='glass-newtab-assets-v7';
+const WAIT_MS=2500; // on a weak connection, stop waiting for the network after this and show the saved copy
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>fetch('./newtab.html',{cache:'reload'}).then(r=>c.put('./newtab.html',r))).then(()=>self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c=>fetch('./newtab.html',{cache:'reload'}).then(r=>{ if(r&&r.ok) return c.put('./newtab.html',r); }).catch(()=>{}))
+      .then(()=>self.skipWaiting())
+  );
 });
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==ASSETS).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
@@ -10,13 +15,17 @@ self.addEventListener('activate',e=>{
 self.addEventListener('fetch',e=>{
   const req=e.request; if(req.method!=='GET') return;
   const url=new URL(req.url);
-  // The page: show the saved copy instantly, fetch the newest version in the background for next time
+  // The page: newest version from the network if it answers within WAIT_MS, otherwise the saved copy at once
   if(req.mode==='navigate' || (url.origin===location.origin && url.pathname.endsWith('.html'))){
     e.respondWith(caches.open(CACHE).then(async c=>{
-      // network first so a new upload shows at once; the saved copy is used only when offline
-      try{ const r=await fetch(req.url,{cache:'no-store',credentials:'same-origin'}); if(r&&r.ok){ c.put('./newtab.html',r.clone()); return r; } }catch(_){}
       const hit=await c.match('./newtab.html');
-      return hit||new Response('Offline',{status:503});
+      const net=fetch(req.url,{cache:'no-store',credentials:'same-origin'}).then(r=>{ if(r&&r.ok) c.put('./newtab.html',r.clone()); return r; });
+      if(!hit) return net.catch(()=>new Response('Offline',{status:503}));
+      const slow=new Promise(res=>setTimeout(()=>res(null),WAIT_MS));
+      const r=await Promise.race([net.catch(()=>null),slow]);
+      if(r && r.ok) return r;
+      e.waitUntil(net.catch(()=>{})); // let the slow download finish in the background so the cache is fresh next time
+      return hit;
     }));
     return;
   }
