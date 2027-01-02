@@ -766,6 +766,53 @@ body.layout-lsp .sn-b#snSet #snDot,body.layout-lsp .sn-b#snSet .dot{position:abs
 body.layout-lsp .sn-b#snSet svg{margin:0}
 body.layout-lsp .sn-b#snGroups{white-space:nowrap}
 @media(max-width:760px){body.layout-lsp .sn-brand>span{display:none}body.layout-lsp .sn-b#snGroups{padding:7px 12px}}
+
+/* ===== r-glass: glassier cards + animation (2 Jan 2027) ===== */
+body.ist-card:not(.ist-card-clean) .tile{
+  background-image:linear-gradient(115deg,transparent 0 38%,rgba(255,255,255,.20) 47%,rgba(190,245,255,.34) 50%,rgba(255,255,255,.14) 54%,transparent 64% 100%),linear-gradient(165deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 42%,rgba(255,255,255,.02) 58%,rgba(111,211,227,.16) 100%)!important;
+  background-color:rgba(120,170,220,.10)!important;
+  background-size:300% 100%,100% 100%!important;background-repeat:no-repeat!important;background-position:130% 0,0 0;
+  backdrop-filter:blur(18px) saturate(180%)!important;-webkit-backdrop-filter:blur(18px) saturate(180%)!important;
+  border-color:rgba(190,240,255,.38)!important;
+  box-shadow:0 14px 30px -14px rgba(0,0,0,.75),0 0 18px rgba(23,195,214,.14),inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -12px 22px -14px rgba(111,211,227,.55),inset 1px 0 0 rgba(255,255,255,.14)!important}
+body.ist-card:not(.ist-card-clean):not(.edit) .tile:not(.launch-pop):not(.launch-zoom):not(.launch-spin){animation:glassIn .5s cubic-bezier(.2,.8,.3,1.2) backwards,glassSweep 7s ease-in-out infinite}
+body.ist-card:not(.edit) .tiles .tile:nth-child(5n+2):not(.launch-pop):not(.launch-zoom){animation-delay:.06s,.35s}
+body.ist-card:not(.edit) .tiles .tile:nth-child(5n+3):not(.launch-pop):not(.launch-zoom){animation-delay:.12s,.7s}
+body.ist-card:not(.edit) .tiles .tile:nth-child(5n+4):not(.launch-pop):not(.launch-zoom){animation-delay:.18s,1.05s}
+body.ist-card:not(.edit) .tiles .tile:nth-child(5n):not(.launch-pop):not(.launch-zoom){animation-delay:.24s,1.4s}
+body.ist-card:not(.ist-card-clean) .tile:hover{background-color:rgba(111,211,227,.22)!important;border-color:rgba(220,250,255,.75)!important;translate:0 -3px;
+  box-shadow:0 20px 34px -14px rgba(0,0,0,.8),0 0 30px rgba(23,195,214,.45),inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -14px 24px -12px rgba(111,211,227,.7)!important}
+body.ist-card .tile{transition:translate .2s,background-color .2s,border-color .2s,box-shadow .2s,transform .16s ease-out}
+@keyframes glassIn{from{opacity:0;scale:.92;translate:0 14px}}
+@keyframes glassSweep{0%{background-position:130% 0,0 0}28%,100%{background-position:-30% 0,0 0}}
+@media (prefers-reduced-motion:reduce){body.ist-card .tile{animation:none!important}}
+
+/* ===== r-glass 2: search + Margin Notes in glass, portrait as on the website ===== */
+body.layout-lsp .search,body.layout-lsp .mn{
+  background:linear-gradient(165deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 42%,rgba(255,255,255,.02) 58%,rgba(111,211,227,.16) 100%),rgba(120,170,220,.10)!important;
+  backdrop-filter:blur(18px) saturate(180%)!important;-webkit-backdrop-filter:blur(18px) saturate(180%)!important;
+  border:1px solid rgba(190,240,255,.38)!important;
+  box-shadow:0 14px 30px -14px rgba(0,0,0,.75),0 0 18px rgba(23,195,214,.16),inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -12px 22px -14px rgba(111,211,227,.55)!important}
+body.layout-lsp .mn{overflow:hidden}
+body.layout-lsp .search{position:relative;overflow:hidden}
+body.layout-lsp .search::before{display:block!important;content:""!important;position:absolute;inset:0;padding:0;pointer-events:none;z-index:0;-webkit-mask:none;mask:none;filter:none;border-radius:inherit}
+body.layout-lsp .search::before,body.layout-lsp .mn::after{background:linear-gradient(115deg,transparent 0 38%,rgba(255,255,255,.14) 47%,rgba(190,245,255,.26) 50%,rgba(255,255,255,.10) 54%,transparent 64% 100%)!important;background-size:300% 100%!important;background-repeat:no-repeat!important;animation:glassShine 7s ease-in-out infinite!important}
+body.layout-lsp .mn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+body.layout-lsp .search>*{position:relative;z-index:1}
+body.layout-lsp .search-wrap,body.layout-lsp .mn{animation:glassIn .6s cubic-bezier(.2,.8,.3,1.2) backwards}
+body.layout-lsp .mn{animation-delay:.12s}
+@keyframes glassShine{0%{background-position:130% 0}30%,100%{background-position:-30% 0}}
+/* portrait: no circle, soft glow, faded edge */
+.me-hero{display:none}
+body.layout-lsp .sn-photo{border:0!important;box-shadow:none!important;border-radius:0!important;background:none!important;object-fit:contain!important;object-position:50% 100%!important;width:42px;height:46px}
+@media(min-width:1000px){
+  body.layout-lsp:not(.meditating) .me-hero{display:block;position:absolute;pointer-events:none;width:180px;height:196px;z-index:1}
+  body.layout-lsp .me-hero::before{content:"";position:absolute;inset:-18%;z-index:-1;background:radial-gradient(closest-side,rgba(75,140,215,.50),rgba(45,95,165,.22) 55%,transparent)}
+  body.layout-lsp .me-hero img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);animation:meIn .9s ease both}
+  body.layout-lsp.me-on .sn-photo{display:none}
+}
+@keyframes meIn{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){body.layout-lsp .search::before,body.layout-lsp .mn::after,.me-hero img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2385,5 +2432,14 @@ body.ist-card-wide-compact .tile{padding:7px 10px!important;border-radius:12px!i
 body.ist-card-wide-compact .tile .label{font-size:calc(13px*var(--textS))!important}
 body.ist-card-wide-compact .icon3d{width:calc(var(--tile)*.46*var(--k,1))!important;height:calc(var(--tile)*.46*var(--k,1))!important}
 </style>
+<script>/* portrait beside the search box and Margin Notes, as on the website */
+(function(){var h=document.createElement('div');h.className='me-hero';h.innerHTML='<img src="./me.webp" alt="Dr. Ahmed A. Albeshlawy">';
+var s=document.querySelector('.search-wrap');if(!s)return;s.parentNode.appendChild(h);
+function place(){var m=document.getElementById('mn'),r=s.offsetParent?s:null;if(!r||!m)return;
+var right=Math.max(s.offsetLeft+s.offsetWidth,m.offsetLeft+m.offsetWidth),bottom=m.offsetTop+m.offsetHeight,room=s.parentNode.clientWidth-right;
+h.style.left=(right+Math.max(0,(room-180)/2))+'px';var nav=document.getElementById('siteNav').getBoundingClientRect().bottom+8+scrollY,base=s.parentNode.getBoundingClientRect().top+scrollY-s.parentNode.offsetTop;
+var pt=h.offsetParent?h.offsetParent.getBoundingClientRect().top+scrollY:0,top=Math.max(nav-pt,bottom-196+12);
+h.style.top=top+'px';h.style.height=(bottom+12-top)+'px';h.style.visibility=room>=170?'':'hidden';document.body.classList.toggle('me-on',room>=170);}
+addEventListener('resize',place);addEventListener('load',place);setTimeout(place,300);setTimeout(place,1500);})();</script>
 </body>
 </html>
